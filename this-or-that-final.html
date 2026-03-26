@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily This or That</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F4F1EC;
+  --card: #FFFFFF;
+  --text: #141414;
+  --muted: #8A8880;
+  --soft: #EFEFEF;
+  --accent: #1A1A1A;
+  --purple: #5B4FCF;
+  --purple-soft: #EDEAFF;
+  --border: rgba(0,0,0,0.07);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 1rem 5rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.shell { width: 100%; max-width: 500px; padding-top: 2.5rem; }
+
+.hdr { text-align: center; margin-bottom: 2rem; }
+.hdr-eye { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.hdr-title { font-family: var(--serif); font-size: 40px; line-height: 1; margin-bottom: 6px; }
+.hdr-title em { font-style: italic; color: var(--purple); }
+.hdr-sub { font-size: 13px; color: var(--muted); }
+
+.streak { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 1.75rem; }
+.s-pip { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+.s-pip.on { background: var(--purple); }
+.s-txt { font-size: 12px; color: var(--muted); margin-left: 6px; }
+
+.theme-pill { display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; min-height: 28px; }
+.theme-pill span { font-size: 12px; color: var(--purple); background: var(--purple-soft); padding: 5px 16px; border-radius: 20px; letter-spacing: 0.04em; }
+
+.prog { display: flex; gap: 5px; margin-bottom: 1.5rem; }
+.prog-seg { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background 0.5s; }
+.prog-seg.done { background: var(--purple); }
+.prog-seg.cur { background: #AFA9EC; }
+
+.q-card {
+  background: var(--card);
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  padding: 2rem 1.75rem 1.75rem;
+  margin-bottom: 1rem;
+  animation: fadeUp 0.28s ease both;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+.q-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.q-step { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+.q-cat { font-size: 11px; color: var(--purple); background: var(--purple-soft); padding: 3px 10px; border-radius: 10px; }
+.q-text { font-family: var(--serif); font-size: 22px; line-height: 1.38; color: var(--text); margin-bottom: 1.75rem; }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ch {
+  padding: 1rem 0.85rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.45;
+  transition: all 0.16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ch:hover { border-color: var(--purple); background: var(--purple-soft); color: var(--purple); }
+.ch.picked { border-color: var(--purple); background: var(--purple); color: #fff; font-weight: 500; }
+.ch.faded { opacity: 0.22; pointer-events: none; }
+.or-div { text-align: center; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin: 4px 0; }
+
+.result-loading {
+  background: var(--card);
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+  animation: fadeUp 0.3s ease;
+}
+.spinner { width: 34px; height: 34px; border: 2px solid var(--border); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.75s linear infinite; margin: 0 auto 1.25rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.rl-title { font-family: var(--serif); font-size: 21px; margin-bottom: 8px; }
+.rl-sub { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.rl-msgs { margin-top: 1.25rem; min-height: 22px; }
+.rl-msg { font-size: 13px; color: var(--purple); animation: fadeUp 0.4s ease; }
+
+.result-wrap { animation: fadeUp 0.4s ease; }
+.result-hero {
+  background: var(--accent); color: #fff;
+  border-radius: 22px; padding: 2rem 1.75rem;
+  margin-bottom: 10px; position: relative; overflow: hidden;
+}
+.result-hero::before {
+  content:''; position:absolute; top:-50px; right:-50px;
+  width:200px; height:200px; border-radius:50%;
+  background: rgba(91,79,207,0.18);
+}
+.rh-eye { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.4; margin-bottom: 14px; }
+.rh-type { font-family: var(--serif); font-size: 29px; line-height: 1.2; margin-bottom: 14px; position: relative; }
+.rh-type em { font-style: italic; color: #AFA9EC; }
+.rh-desc { font-size: 14px; line-height: 1.8; opacity: 0.72; position: relative; }
+
+.kw-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+.kw { font-size: 12px; background: var(--purple-soft); color: var(--purple); padding: 4px 13px; border-radius: 10px; }
+
+.r2grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.r-tile { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
+.r-tile-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.r-tile-val { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.4; }
+.energy-track { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; margin: 8px 0 5px; }
+.energy-fill { height: 5px; background: var(--purple); border-radius: 3px; width: 0%; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+.energy-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+.mirror-card { background: var(--purple-soft); border: 1px solid rgba(91,79,207,0.12); border-radius: 14px; padding: 1.25rem; margin-bottom: 10px; }
+.mirror-label { font-size: 11px; color: var(--purple); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.mirror-text { font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--text); }
+
+.action-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 10px; }
+.action-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.action-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+
+.path-recap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; }
+.path-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.path-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.path-item:last-child { margin-bottom: 0; }
+.path-pick { font-size: 10px; background: var(--purple); color: #fff; padding: 2px 8px; border-radius: 8px; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
+
+.btns { display: flex; gap: 8px; }
+.btn { flex:1; padding:13px 16px; border-radius:12px; font-family:var(--sans); font-size:14px; font-weight:500; cursor:pointer; border:1.5px solid var(--border); background:var(--card); color:var(--text); transition:all 0.15s; }
+.btn:hover { background: var(--soft); }
+.btn.prime { background:var(--accent); color:#fff; border-color:var(--accent); }
+.btn.prime:hover { background:#2d2d2d; }
+
+.intro-card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:2rem 1.75rem; text-align:center; animation:fadeUp 0.35s ease; }
+.intro-title { font-family:var(--serif); font-size:22px; margin-bottom:10px; }
+.intro-desc { font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:1.5rem; }
+.intro-btn { width:100%; padding:14px; border-radius:12px; font-family:var(--sans); font-size:15px; font-weight:500; cursor:pointer; background:var(--accent); color:#fff; border:none; transition:background 0.15s; }
+.intro-btn:hover { background:#2d2d2d; }
+
+.toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(16px); background:var(--accent); color:#fff; padding:10px 22px; border-radius:20px; font-size:13px; opacity:0; transition:all 0.3s; pointer-events:none; white-space:nowrap; z-index:100; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@media (max-width:380px) {
+  .choices, .r2grid { grid-template-columns: 1fr; }
+  .hdr-title { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hdr">
+    <div class="hdr-eye">Daily identity check</div>
+    <h1 class="hdr-title">This or <em>That</em></h1>
+    <div class="hdr-sub" id="hdrDate"></div>
+  </div>
+  <div class="streak" id="streakRow"></div>
+  <div class="theme-pill" id="themePill"></div>
+  <div class="prog" id="progRow" style="display:none;"></div>
+  <div id="main"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// QUESTION BANK — 60 questions across 6 categories, deeply varied
+// Each question has branching: next_a and next_b point to next question keys
+// ─────────────────────────────────────────────────────────────────────────────
+const BANK = {
+
+  // ── LIFESTYLE ──────────────────────────────────────────────────────────────
+  L1: { text: "A completely free Saturday with zero plans. You...", a: "Guard it fiercely, do nothing", b: "Fill it with people and places", cat: "lifestyle", na: "M2", nb: "S2" },
+  L2: { text: "You're exhausted. Best way to recharge?", a: "Total silence, alone time", b: "Good food, good company", cat: "lifestyle", na: "M1", nb: "S1" },
+  L3: { text: "Your ideal living situation?", a: "Quiet place, just for me", b: "Loud house, always someone around", cat: "lifestyle", na: "A2", nb: "R2" },
+  L4: { text: "Morning alarm goes off. You...", a: "Snooze twice, ease into it", b: "Up immediately, get moving", cat: "lifestyle", na: "E1", nb: "A1" },
+  L5: { text: "Your relationship with sleep is more...", a: "Sacred. Non-negotiable.", b: "Flexible. Sleep when I can.", cat: "lifestyle", na: "M3", nb: "A3" },
+  L6: { text: "A long commute. You spend it...", a: "Headphones in, own world", b: "Watching people, thinking about them", cat: "lifestyle", na: "C1", nb: "R1" },
+  L7: { text: "Describe your phone screen right now.", a: "Minimal. Clean. Few apps.", b: "Chaotic. Everything open.", cat: "lifestyle", na: "M4", nb: "E3" },
+  L8: { text: "Your space when you're stressed looks...", a: "Even more organised than usual", b: "Complete disaster zone", cat: "lifestyle", na: "M2", nb: "E2" },
+  L9: { text: "You make decisions more by...", a: "Overthinking every angle", b: "Gut feeling, figure it out later", cat: "lifestyle", na: "M1", nb: "A2" },
+  L10: { text: "Describe your relationship with routines.", a: "Love them. They keep me sane.", b: "Hate them. I need variety.", cat: "lifestyle", na: "A1", nb: "C2" },
+
+  // ── MINDSET ────────────────────────────────────────────────────────────────
+  M1: { text: "You get critical feedback on something you made. First reaction?", a: "Sit with it, maybe spiral a bit", b: "Hear it, adapt, move forward", cat: "mindset", na: "E1", nb: "A1" },
+  M2: { text: "Your inner voice is mostly...", a: "A critic pushing you to do better", b: "A cheerleader backing every move", cat: "mindset", na: "E2", nb: "C1" },
+  M3: { text: "How do you handle uncertainty?", a: "Make a plan and stick to it", b: "Go with the flow and see", cat: "mindset", na: "A2", nb: "S1" },
+  M4: { text: "You failed at something important. You...", a: "Replay it for days, understand it fully", b: "Accept it, move on quickly", cat: "mindset", na: "E3", nb: "A3" },
+  M5: { text: "Which hits harder for you?", a: "Missing an opportunity", b: "Making the wrong choice", cat: "mindset", na: "R1", nb: "E1" },
+  M6: { text: "You're your harshest critic or your biggest fan?", a: "Harshest critic, always", b: "Biggest fan, I have to be", cat: "mindset", na: "E2", nb: "C2" },
+  M7: { text: "Glass half full or half empty — honestly?", a: "Half empty. I'm a realist.", b: "Half full. Always.", cat: "mindset", na: "M5", nb: "S2" },
+  M8: { text: "When things go wrong you tend to ask...", a: "What did I do wrong?", b: "What can I do differently next time?", cat: "mindset", na: "E1", nb: "A2" },
+  M9: { text: "Your biggest fear in life right now?", a: "Wasting time on the wrong things", b: "Never taking the risk at all", cat: "mindset", na: "A1", nb: "C1" },
+  M10: { text: "You trust people...", a: "Slowly. They have to earn it.", b: "Quickly. Until proven otherwise.", cat: "mindset", na: "R2", nb: "S1" },
+
+  // ── AMBITION ───────────────────────────────────────────────────────────────
+  A1: { text: "Build something slow and steady, or go all in and risk it?", a: "Slow and steady wins", b: "All in. Big risk.", cat: "ambition", na: "M3", nb: "C2" },
+  A2: { text: "You get a scary but real opportunity. You...", a: "Prepare more before jumping", b: "Jump before you're ready", cat: "ambition", na: "M1", nb: "S2" },
+  A3: { text: "What drives you more right now?", a: "Security and stability", b: "Growth and excitement", cat: "ambition", na: "L5", nb: "C1" },
+  A4: { text: "Your dream life looks more like...", a: "Simple, peaceful, truly yours", b: "Big, loud, world-changing", cat: "ambition", na: "L3", nb: "S3" },
+  A5: { text: "How do you feel about where you are right now?", a: "Behind. I should be further.", b: "On track. Building slowly.", cat: "ambition", na: "E2", nb: "M3" },
+  A6: { text: "You care more about...", a: "Depth — doing one thing really well", b: "Range — knowing a lot about many things", cat: "ambition", na: "C1", nb: "S1" },
+  A7: { text: "Work style that fits you better?", a: "Deep focus, long hours alone", b: "Short bursts, collaborative energy", cat: "ambition", na: "L1", nb: "S2" },
+  A8: { text: "Recognition matters to you...", a: "Not much. The work is the reward.", b: "A lot. I want people to see it.", cat: "ambition", na: "M6", nb: "S3" },
+  A9: { text: "You'd rather be known for...", a: "Being quietly excellent", b: "Being visibly impactful", cat: "ambition", na: "L6", nb: "C2" },
+  A10: { text: "Your relationship with money is more...", a: "Save everything. Security first.", b: "Spend on experiences. Life is now.", cat: "ambition", na: "M3", nb: "L4" },
+
+  // ── RELATIONSHIPS ──────────────────────────────────────────────────────────
+  R1: { text: "Someone wrongs you. Your instinct?", a: "Let it go. Not worth the energy.", b: "Address it. Clear the air.", cat: "relationships", na: "M7", nb: "E1" },
+  R2: { text: "Your friendship style is more...", a: "One deep, ride-or-die connection", b: "Wide circle, always someone to call", cat: "relationships", na: "L1", nb: "S3" },
+  R3: { text: "When someone you love is upset, you...", a: "Give them space to process", b: "Show up immediately, no questions", cat: "relationships", na: "M10", nb: "S1" },
+  R4: { text: "How do you show love most naturally?", a: "Actions. Doing things for them.", b: "Words. Telling them exactly how I feel.", cat: "relationships", na: "L6", nb: "E3" },
+  R5: { text: "You'd rather have a friend who...", a: "Tells you hard truths you need to hear", b: "Holds space without judgment", cat: "relationships", na: "M1", nb: "E2" },
+  R6: { text: "In a conflict, you're more likely to...", a: "Go quiet and need time to think", b: "Talk it out immediately", cat: "relationships", na: "E1", nb: "S2" },
+  R7: { text: "You feel most connected to someone when...", a: "You can be completely silent together", b: "You can talk for hours nonstop", cat: "relationships", na: "L1", nb: "S1" },
+  R8: { text: "Red flag or green flag: someone who's hard to read?", a: "Red flag. I need to know where I stand.", b: "Green flag. Mystery is interesting.", cat: "relationships", na: "M10", nb: "C1" },
+  R9: { text: "How do you handle missing someone?", a: "Sit with it quietly", b: "Reach out immediately", cat: "relationships", na: "E2", nb: "S3" },
+  R10: { text: "Your love language is more about...", a: "Quality time and presence", b: "Touch and physical closeness", cat: "relationships", na: "L7", nb: "E3" },
+
+  // ── EMOTIONS ───────────────────────────────────────────────────────────────
+  E1: { text: "When something hurts, you process it...", a: "Alone. Internally. Slowly.", b: "Out loud. With people. Quickly.", cat: "emotions", na: "R3", nb: "S1" },
+  E2: { text: "Your default emotion when stressed is...", a: "Withdrawal. I go quiet.", b: "Restlessness. I can't sit still.", cat: "emotions", na: "L8", nb: "A2" },
+  E3: { text: "When you're really happy, you...", a: "Hold it close. It feels private.", b: "Tell everyone. Share it loudly.", cat: "emotions", na: "R4", nb: "S2" },
+  E4: { text: "How often do you cry?", a: "Rarely. Takes a lot to get there.", b: "More than most people probably know.", cat: "emotions", na: "M6", nb: "R5" },
+  E5: { text: "Anger for you looks more like...", a: "Cold silence and distance", b: "Immediate and direct reaction", cat: "emotions", na: "R6", nb: "M8" },
+  E6: { text: "You feel most like yourself when...", a: "Alone with no obligations", b: "Surrounded by people who get you", cat: "emotions", na: "L1", nb: "S3" },
+  E7: { text: "Which feeling is harder to shake?", a: "Disappointment in myself", b: "Disappointment from someone else", cat: "emotions", na: "M4", nb: "R5" },
+  E8: { text: "Nostalgia hits you...", a: "Often. You live in memories a lot.", b: "Rarely. You're more about right now.", cat: "emotions", na: "C1", nb: "A3" },
+  E9: { text: "You feel loneliest when...", a: "In a room full of people who don't get it", b: "Actually physically alone for too long", cat: "emotions", na: "R7", nb: "S1" },
+  E10: { text: "What's harder for you to say out loud?", a: "I need help", b: "I was wrong", cat: "emotions", na: "R3", nb: "M1" },
+
+  // ── CREATIVITY & SOCIAL ────────────────────────────────────────────────────
+  C1: { text: "When you're bored, you tend to...", a: "Create something. Make anything.", b: "Consume something. Watch, read, scroll.", cat: "creativity", na: "A6", nb: "L6" },
+  C2: { text: "Your ideas come to you most when...", a: "Alone, completely quiet", b: "Mid-conversation, bouncing off others", cat: "creativity", na: "L1", nb: "S2" },
+  C3: { text: "You're more drawn to things that are...", a: "Deep and complex and layered", b: "Simple and clear and direct", cat: "creativity", na: "A6", nb: "M3" },
+  C4: { text: "How do you feel about routines in creative work?", a: "Essential. Structure enables freedom.", b: "Limiting. I need chaos to create.", cat: "creativity", na: "L10", nb: "E2" },
+  C5: { text: "Music for you is more...", a: "Emotional. A whole feeling.", b: "Background. Just vibes.", cat: "creativity", na: "E3", nb: "L6" },
+
+  S1: { text: "At a party where you know nobody, you...", a: "Find one person and go deep", b: "Work the whole room slowly", cat: "social", na: "R2", nb: "A9" },
+  S2: { text: "Your energy around people is more...", a: "Reserved until I feel safe", b: "Open from the very first second", cat: "social", na: "M10", nb: "R4" },
+  S3: { text: "Group chat energy. You're the one who...", a: "Reads everything, replies rarely", b: "Sends voice notes nobody asked for", cat: "social", na: "L7", nb: "E3" },
+  S4: { text: "When someone cancels plans last minute, you feel...", a: "Secretly relieved honestly", b: "Genuinely disappointed", cat: "social", na: "L1", nb: "R3" },
+  S5: { text: "You post on social media...", a: "Almost never. Too personal.", b: "Whenever something feels worth sharing.", cat: "social", na: "L7", nb: "E3" },
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DAILY THEMES — 30 themes, one per day of month
+// ─────────────────────────────────────────────────────────────────────────────
+const THEMES = [
+  { theme: "how you carry yourself", display: "Today: how you carry yourself", start: "L4" },
+  { theme: "your inner world", display: "Today: your inner world", start: "M2" },
+  { theme: "how you love people", display: "Today: how you love people", start: "R4" },
+  { theme: "your relationship with ambition", display: "Today: ambition & drive", start: "A5" },
+  { theme: "how you feel things", display: "Today: how you feel things", start: "E1" },
+  { theme: "your social energy", display: "Today: your social energy", start: "S1" },
+  { theme: "how you recharge", display: "Today: rest & recharge", start: "L2" },
+  { theme: "your creative side", display: "Today: your creative side", start: "C1" },
+  { theme: "how you handle pressure", display: "Today: pressure & resilience", start: "M1" },
+  { theme: "what drives you forward", display: "Today: what drives you", start: "A3" },
+  { theme: "your relationship with time", display: "Today: you and time", start: "L9" },
+  { theme: "how you connect with others", display: "Today: connection", start: "R7" },
+  { theme: "your emotional patterns", display: "Today: emotional patterns", start: "E4" },
+  { theme: "your confidence right now", display: "Today: confidence", start: "A8" },
+  { theme: "how you handle change", display: "Today: change & stability", start: "M3" },
+  { theme: "your relationship with yourself", display: "Today: you and yourself", start: "M6" },
+  { theme: "how you move through the world", display: "Today: how you move", start: "L6" },
+  { theme: "what you're building right now", display: "Today: what you're building", start: "A1" },
+  { theme: "your trust patterns", display: "Today: trust & safety", start: "M10" },
+  { theme: "how you deal with conflict", display: "Today: conflict & resolution", start: "R1" },
+  { theme: "your energy today", display: "Today: your energy", start: "L4" },
+  { theme: "what you need most right now", display: "Today: what you need", start: "E6" },
+  { theme: "how you show up for people", display: "Today: showing up", start: "R3" },
+  { theme: "your relationship with success", display: "Today: success & meaning", start: "A4" },
+  { theme: "how you process the hard stuff", display: "Today: processing hard things", start: "E7" },
+  { theme: "your instincts", display: "Today: instincts & gut", start: "L9" },
+  { theme: "how you take up space", display: "Today: taking up space", start: "A9" },
+  { theme: "your boundaries", display: "Today: boundaries", start: "R1" },
+  { theme: "what makes you feel alive", display: "Today: what makes you feel alive", start: "E6" },
+  { theme: "how you see yourself", display: "Today: how you see yourself", start: "M6" },
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────────────────────
+const TOTAL = 5;
+let state = {
+  todayTheme: null,
+  path: [],        // array of question keys visited
+  answers: [],     // 'a' or 'b'
+  step: 0,
+  result: null
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UTILS
+// ─────────────────────────────────────────────────────────────────────────────
+function todayKey() { return new Date().toDateString(); }
+
+function getTodayTheme() {
+  const day = new Date().getDate();
+  return THEMES[(day - 1) % THEMES.length];
+}
+
+function getStreak() {
+  try {
+    const today = todayKey();
+    const last  = localStorage.getItem('tot_last');
+    let s = parseInt(localStorage.getItem('tot_streak') || '0');
+    if (last === today) return s;
+    const yest = new Date(); yest.setDate(yest.getDate() - 1);
+    s = (last === yest.toDateString()) ? s + 1 : 1;
+    localStorage.setItem('tot_streak', s);
+    localStorage.setItem('tot_last', today);
+    return s;
+  } catch(e) { return 1; }
+}
+
+function saveSession(data) {
+  try { localStorage.setItem('tot_day_' + todayKey(), JSON.stringify(data)); } catch(e) {}
+}
+
+function loadSession() {
+  try { const s = localStorage.getItem('tot_day_' + todayKey()); return s ? JSON.parse(s) : null; } catch(e) { return null; }
+}
+
+function renderStreak() {
+  const s = getStreak();
+  const row = document.getElementById('streakRow');
+  let h = '';
+  for (let i = 0; i < 7; i++) h += `<div class="s-pip ${i < s ? 'on':''}"></div>`;
+  h += `<span class="s-txt">${s} day streak</span>`;
+  row.innerHTML = h;
+}
+
+function renderProgress() {
+  const row = document.getElementById('progRow');
+  row.style.display = 'flex';
+  let h = '';
+  for (let i = 0; i < TOTAL; i++) {
+    let cls = i < state.step ? 'done' : i === state.step ? 'cur' : '';
+    h += `<div class="prog-seg ${cls}"></div>`;
+  }
+  row.innerHTML = h;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// QUIZ FLOW
+// ─────────────────────────────────────────────────────────────────────────────
+function startQuiz() {
+  state.todayTheme = getTodayTheme();
+  state.path   = [state.todayTheme.start];
+  state.answers = [];
+  state.step   = 0;
+  state.result = null;
+
+  document.getElementById('themePill').innerHTML = `<span>${state.todayTheme.display}</span>`;
+  renderProgress();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const key = state.path[state.step];
+  const q   = BANK[key];
+  if (!q) { generateResult(); return; }
+
+  renderProgress();
+  document.getElementById('main').innerHTML = `
+    <div class="q-card">
+      <div class="q-top">
+        <span class="q-step">Question ${state.step + 1} of ${TOTAL}</span>
+        <span class="q-cat">${q.cat}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="choices">
+        <button class="ch" id="chA" onclick="pick('a')">${q.a}</button>
+        <button class="ch" id="chB" onclick="pick('b')">${q.b}</button>
+      </div>
+      <div class="or-div">or</div>
+    </div>`;
+}
+
+function pick(side) {
+  state.answers.push(side);
+  const current = BANK[state.path[state.step]];
+  const nextKey = side === 'a' ? current.na : current.nb;
+  if (state.step + 1 < TOTAL) state.path.push(nextKey);
+
+  const picked = side === 'a' ? 'chA' : 'chB';
+  const other  = side === 'a' ? 'chB' : 'chA';
+  document.getElementById(picked).classList.add('picked');
+  document.getElementById(other).classList.add('faded');
+  document.getElementById(picked).onclick = null;
+  document.getElementById(other).onclick  = null;
+
+  setTimeout(() => {
+    state.step++;
+    if (state.step < TOTAL) renderQuestion();
+    else generateResult();
+  }, 320);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RESULT — single AI call
+// ─────────────────────────────────────────────────────────────────────────────
+const RESULT_MESSAGES = [
+  "Reading your choices...",
+  "Finding the pattern...",
+  "Writing something just for you...",
+  "Almost there..."
+];
+
+async function generateResult() {
+  document.getElementById('progRow').style.display = 'none';
+  document.getElementById('main').innerHTML = `
+    <div class="result-loading">
+      <div class="spinner"></div>
+      <div class="rl-title">Figuring you out</div>
+      <div class="rl-sub">This takes a few seconds.<br>Your result is being written for you specifically.</div>
+      <div class="rl-msgs"><div class="rl-msg" id="rlMsg">${RESULT_MESSAGES[0]}</div></div>
+    </div>`;
+
+  let msgIdx = 0;
+  const msgInterval = setInterval(() => {
+    msgIdx = (msgIdx + 1) % RESULT_MESSAGES.length;
+    const el = document.getElementById('rlMsg');
+    if (el) el.textContent = RESULT_MESSAGES[msgIdx];
+  }, 1800);
+
+  const fullPath = state.path.map((key, i) => {
+    const q = BANK[key];
+    if (!q) return null;
+    return {
+      question: q.text,
+      category: q.cat,
+      picked: state.answers[i] === 'a' ? q.a : q.b,
+      not_picked: state.answers[i] === 'a' ? q.b : q.a
+    };
+  }).filter(Boolean);
+
+  const prompt = `A person just took a "This or That" personality quiz. Today's theme: "${state.todayTheme.theme}".
+
+Their exact path — every question and what they chose:
+${fullPath.map((p,i) => `Q${i+1} [${p.category}]: "${p.question}"
+→ Chose: "${p.picked}"  |  Didn't choose: "${p.not_picked}"`).join('\n\n')}
+
+Write a personal, specific personality result for TODAY. This person is aged 15-25.
+
+Rules:
+- "type" — a poetic 5–8 word phrase that captures who this person is TODAY. Not a generic label. Something specific like "the one who holds it all quietly" or "always first to feel, last to show it". Evocative, a little surprising.
+- "desc" — 2–3 sentences. Should feel like it was written by someone who actually knows them. Reference what their choices reveal without directly quoting the questions. Warm, specific, a little unexpected.
+- "insight" — ONE sentence that feels uncomfortably accurate. The kind of thing they'd screenshot and send to their best friend saying "how does it know". Make it land.
+- "action" — one small, concrete, doable thing for TODAY that matches their energy. Under 18 words. Not generic advice.
+- "energy_a" — 2–3 word label for their quieter/calmer side
+- "energy_b" — 2–3 word label for their bolder/louder side  
+- "energy_pct" — number 15–85 showing where they sit on that spectrum
+- "keywords" — exactly 3 short traits that describe them today (single words or 2-word phrases)
+
+Return ONLY this JSON, nothing else:
+{
+  "type": "...",
+  "desc": "...",
+  "insight": "...",
+  "action": "...",
+  "energy_a": "...",
+  "energy_b": "...",
+  "energy_pct": 50,
+  "keywords": ["...", "...", "..."]
+}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 800,
+        system: "You are a deeply empathetic personality writer for a daily quiz app. Return valid JSON only. No markdown, no backticks, no extra text.",
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    clearInterval(msgInterval);
+    const data = await res.json();
+    const raw  = data.content.map(c => c.text || '').join('').trim();
+    const r    = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    state.result = r;
+    saveSession({ path: state.path, answers: state.answers, result: r, theme: state.todayTheme });
+    renderResult(r);
+  } catch(e) {
+    clearInterval(msgInterval);
+    const fallback = buildFallbackResult();
+    state.result = fallback;
+    saveSession({ path: state.path, answers: state.answers, result: fallback, theme: state.todayTheme });
+    renderResult(fallback);
+  }
+}
+
+function buildFallbackResult() {
+  const aCount = state.answers.filter(x => x === 'a').length;
+  const pool = aCount >= 4 ? [
+    { type: "the quiet one with the loudest inner world", desc: "You move carefully and deliberately through life. People read you as calm, sometimes distant — but inside there's a constant hum of thoughts, feelings and observations they'd never guess. You feel everything deeply, just privately.", insight: "The things you keep to yourself are usually your most interesting ones.", action: "Tell one person something you've been thinking about but haven't said yet.", energy_a: "still and inward", energy_b: "open and expressive", energy_pct: 22, keywords: ["reflective", "private", "perceptive"] }
+  ] : aCount <= 1 ? [
+    { type: "the one who moves first and thinks later", desc: "You're wired for action, for connection, for now. You'd rather make the wrong move than no move at all — and more often than not, the move turns out to be exactly right. People are drawn to your energy.", insight: "The version of you that overthinks has never once improved on the version that just went for it.", action: "Do one thing today without planning it first. Any thing.", energy_a: "measured and careful", energy_b: "bold and immediate", energy_pct: 80, keywords: ["spontaneous", "direct", "energetic"] }
+  ] : [
+    { type: "the person who holds two things at once", desc: "You contain contradictions and you've made peace with that. Sometimes you need people, sometimes you need silence. Sometimes you want to leap, sometimes you want to wait. Both things are true and both are valid.", insight: "You don't need to pick a lane. The people who get you understand you've got several.", action: "Do whatever feels right in this exact moment without justifying it.", energy_a: "grounded and still", energy_b: "open and moving", energy_pct: 50, keywords: ["balanced", "adaptable", "layered"] }
+  ];
+  return pool[0];
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RENDER RESULT
+// ─────────────────────────────────────────────────────────────────────────────
+function renderResult(r) {
+  const today = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric' });
+  const typeHTML = formatType(r.type);
+  const kw = r.keywords.map(k => `<span class="kw">${k}</span>`).join('');
+  const pathHTML = state.path.map((key, i) => {
+    const q = BANK[key]; if (!q) return '';
+    return `<div class="path-item">
+      <span class="path-pick">${(state.answers[i]||'').toUpperCase()}</span>
+      <span>${state.answers[i]==='a' ? q.a : q.b}</span>
+    </div>`;
+  }).join('');
+
+  document.getElementById('themePill').innerHTML = `<span>${state.todayTheme.display}</span>`;
+  document.getElementById('progRow').style.display = 'none';
+
+  document.getElementById('main').innerHTML = `
+    <div class="result-wrap">
+      <div class="result-hero">
+        <div class="rh-eye">${today} — your identity today</div>
+        <div class="rh-type">${typeHTML}</div>
+        <div class="rh-desc">${r.desc}</div>
+      </div>
+
+      <div class="kw-row">${kw}</div>
+
+      <div class="r2grid">
+        <div class="r-tile">
+          <div class="r-tile-label">Your energy today</div>
+          <div class="energy-track"><div class="energy-fill" id="ebar"></div></div>
+          <div class="energy-ends"><span>${r.energy_a}</span><span>${r.energy_b}</span></div>
+        </div>
+        <div class="r-tile">
+          <div class="r-tile-label">Your path today</div>
+          <div class="r-tile-val" style="font-family:var(--serif);font-size:26px;letter-spacing:5px;">
+            ${state.answers.map(a=>`<span style="color:${a==='a'?'var(--purple)':'var(--text)'}">${a.toUpperCase()}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="mirror-card">
+        <div class="mirror-label">Today's mirror</div>
+        <div class="mirror-text">"${r.insight}"</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-label">One thing to do today</div>
+        <div class="action-text">${r.action}</div>
+      </div>
+
+      <div class="path-recap">
+        <div class="path-label">Your choices today</div>
+        ${pathHTML}
+      </div>
+
+      <div class="btns">
+        <button class="btn prime" onclick="shareResult()">Share my result</button>
+        <button class="btn" onclick="retake()">Retake</button>
+      </div>
+    </div>`;
+
+  setTimeout(() => {
+    const bar = document.getElementById('ebar');
+    if (bar) bar.style.width = r.energy_pct + '%';
+  }, 400);
+}
+
+function formatType(t) {
+  const w = t.split(' ');
+  if (w.length < 4) return t;
+  const m = Math.ceil(w.length / 2);
+  return w.slice(0,m).join(' ') + ' <em>' + w.slice(m).join(' ') + '</em>';
+}
+
+function shareResult() {
+  const r     = state.result;
+  const today = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric' });
+  const type  = r.type.replace(/<[^>]*>/g,'');
+  const path  = state.answers.map(a=>a.toUpperCase()).join('');
+  const text  = `My identity on ${today}\n\n"${type}"\n\n"${r.insight}"\n\nToday's action: ${r.action}\n\nMy path: ${path}\n\nGet yours → [yoursite.com]`;
+  navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function retake() {
+  state.result = null;
+  state.step   = 0;
+  state.answers = [];
+  startQuiz();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// INTRO + INIT
+// ─────────────────────────────────────────────────────────────────────────────
+function showIntro() {
+  const theme = getTodayTheme();
+  document.getElementById('themePill').innerHTML = `<span>${theme.display}</span>`;
+  document.getElementById('main').innerHTML = `
+    <div class="intro-card">
+      <div class="intro-title">Who are you today?</div>
+      <div class="intro-desc">5 questions. Each one shaped by your last answer. At the end, your personality for today — written specifically for you.</div>
+      <button class="intro-btn" onclick="startQuiz()">Start today's quiz</button>
+    </div>`;
+}
+
+function restoreSession(s) {
+  state.todayTheme = s.theme;
+  state.path       = s.path;
+  state.answers    = s.answers;
+  state.result     = s.result;
+  state.step       = s.answers.length;
+  document.getElementById('themePill').innerHTML = `<span>${s.theme.display}</span>`;
+  if (s.result) renderResult(s.result);
+  else { renderProgress(); renderQuestion(); }
+}
+
+function init() {
+  document.getElementById('hdrDate').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  renderStreak();
+  const saved = loadSession();
+  if (saved && saved.theme) restoreSession(saved);
+  else showIntro();
+}
+
+init();
+</script>
+</body>
+</html>
