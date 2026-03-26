@@ -31,96 +31,57 @@ body {
   justify-content: center;
 }
 .shell { width: 100%; max-width: 500px; padding-top: 2.5rem; }
-
 .hdr { text-align: center; margin-bottom: 2rem; }
 .hdr-eye { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
 .hdr-title { font-family: var(--serif); font-size: 40px; line-height: 1; margin-bottom: 6px; }
 .hdr-title em { font-style: italic; color: var(--purple); }
 .hdr-sub { font-size: 13px; color: var(--muted); }
-
-.streak { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 1.75rem; }
-.s-pip { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
-.s-pip.on { background: var(--purple); }
-.s-txt { font-size: 12px; color: var(--muted); margin-left: 6px; }
-
 .theme-pill { display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; min-height: 28px; }
 .theme-pill span { font-size: 12px; color: var(--purple); background: var(--purple-soft); padding: 5px 16px; border-radius: 20px; letter-spacing: 0.04em; }
-
 .prog { display: flex; gap: 5px; margin-bottom: 1.5rem; }
 .prog-seg { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background 0.5s; }
 .prog-seg.done { background: var(--purple); }
 .prog-seg.cur { background: #AFA9EC; }
-
 .q-card {
-  background: var(--card);
-  border-radius: 22px;
-  border: 1px solid var(--border);
-  padding: 2rem 1.75rem 1.75rem;
-  margin-bottom: 1rem;
-  animation: fadeUp 0.28s ease both;
+  background: var(--card); border-radius: 22px; border: 1px solid var(--border);
+  padding: 2rem 1.75rem 1.75rem; margin-bottom: 1rem; animation: fadeUp 0.28s ease both;
 }
 @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-
-.q-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.q-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
 .q-step { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
 .q-cat { font-size: 11px; color: var(--purple); background: var(--purple-soft); padding: 3px 10px; border-radius: 10px; }
+.q-hook { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 0.85rem; letter-spacing: 0.02em; }
 .q-text { font-family: var(--serif); font-size: 22px; line-height: 1.38; color: var(--text); margin-bottom: 1.75rem; }
-
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ch {
-  padding: 1rem 0.85rem;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 400;
-  cursor: pointer;
-  text-align: center;
-  line-height: 1.45;
-  transition: all 0.16s;
-  -webkit-tap-highlight-color: transparent;
+  padding: 1rem 0.85rem; border-radius: 14px; border: 1.5px solid var(--border);
+  background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px;
+  font-weight: 400; cursor: pointer; text-align: center; line-height: 1.45;
+  transition: all 0.16s; -webkit-tap-highlight-color: transparent;
 }
 .ch:hover { border-color: var(--purple); background: var(--purple-soft); color: var(--purple); }
 .ch.picked { border-color: var(--purple); background: var(--purple); color: #fff; font-weight: 500; }
 .ch.faded { opacity: 0.22; pointer-events: none; }
 .or-div { text-align: center; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin: 4px 0; }
-
-.result-loading {
-  background: var(--card);
-  border-radius: 22px;
-  border: 1px solid var(--border);
-  padding: 3rem 2rem;
-  text-align: center;
-  animation: fadeUp 0.3s ease;
-}
-.spinner { width: 34px; height: 34px; border: 2px solid var(--border); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.75s linear infinite; margin: 0 auto 1.25rem; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.rl-title { font-family: var(--serif); font-size: 21px; margin-bottom: 8px; }
-.rl-sub { font-size: 13px; color: var(--muted); line-height: 1.6; }
-.rl-msgs { margin-top: 1.25rem; min-height: 22px; }
-.rl-msg { font-size: 13px; color: var(--purple); animation: fadeUp 0.4s ease; }
-
 .result-wrap { animation: fadeUp 0.4s ease; }
 .result-hero {
-  background: var(--accent); color: #fff;
-  border-radius: 22px; padding: 2rem 1.75rem;
-  margin-bottom: 10px; position: relative; overflow: hidden;
+  background: var(--accent); color: #fff; border-radius: 22px;
+  padding: 2.25rem 1.75rem 2rem; margin-bottom: 10px; position: relative; overflow: hidden;
 }
 .result-hero::before {
-  content:''; position:absolute; top:-50px; right:-50px;
-  width:200px; height:200px; border-radius:50%;
-  background: rgba(91,79,207,0.18);
+  content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px;
+  border-radius:50%; background: rgba(91,79,207,0.2);
 }
-.rh-eye { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.4; margin-bottom: 14px; }
-.rh-type { font-family: var(--serif); font-size: 29px; line-height: 1.2; margin-bottom: 14px; position: relative; }
+.result-hero::after {
+  content:''; position:absolute; bottom:-40px; left:-30px; width:140px; height:140px;
+  border-radius:50%; background: rgba(91,79,207,0.08);
+}
+.rh-eye { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.35; margin-bottom: 18px; position:relative; }
+.rh-type { font-family: var(--serif); font-size: 30px; line-height: 1.18; margin-bottom: 16px; position: relative; }
 .rh-type em { font-style: italic; color: #AFA9EC; }
-.rh-desc { font-size: 14px; line-height: 1.8; opacity: 0.72; position: relative; }
-
+.rh-desc { font-size: 14px; line-height: 1.85; opacity: 0.75; position: relative; }
 .kw-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
 .kw { font-size: 12px; background: var(--purple-soft); color: var(--purple); padding: 4px 13px; border-radius: 10px; }
-
 .r2grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .r-tile { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
 .r-tile-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
@@ -128,36 +89,35 @@ body {
 .energy-track { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; margin: 8px 0 5px; }
 .energy-fill { height: 5px; background: var(--purple); border-radius: 3px; width: 0%; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
 .energy-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-
-.mirror-card { background: var(--purple-soft); border: 1px solid rgba(91,79,207,0.12); border-radius: 14px; padding: 1.25rem; margin-bottom: 10px; }
-.mirror-label { font-size: 11px; color: var(--purple); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
-.mirror-text { font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--text); }
-
-.action-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 10px; }
-.action-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
-.action-text { font-size: 14px; color: var(--text); line-height: 1.65; }
-
+.mirror-card {
+  background: var(--purple-soft); border: 1px solid rgba(91,79,207,0.12);
+  border-radius: 14px; padding: 1.4rem 1.25rem; margin-bottom: 10px;
+}
+.mirror-label { font-size: 11px; color: var(--purple); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.mirror-text { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--text); }
+.tension-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 10px; }
+.tension-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.tension-text { font-size: 14px; color: var(--text); line-height: 1.7; }
+.action-card { background: var(--card); border: 1.5px solid var(--purple); border-radius: 14px; padding: 1.25rem; margin-bottom: 10px; }
+.action-label { font-size: 11px; color: var(--purple); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.action-text { font-size: 14px; color: var(--text); line-height: 1.65; font-weight: 500; }
 .path-recap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; }
 .path-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
 .path-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; font-size: 13px; color: var(--muted); line-height: 1.4; }
 .path-item:last-child { margin-bottom: 0; }
 .path-pick { font-size: 10px; background: var(--purple); color: #fff; padding: 2px 8px; border-radius: 8px; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
-
 .btns { display: flex; gap: 8px; }
 .btn { flex:1; padding:13px 16px; border-radius:12px; font-family:var(--sans); font-size:14px; font-weight:500; cursor:pointer; border:1.5px solid var(--border); background:var(--card); color:var(--text); transition:all 0.15s; }
 .btn:hover { background: var(--soft); }
 .btn.prime { background:var(--accent); color:#fff; border-color:var(--accent); }
 .btn.prime:hover { background:#2d2d2d; }
-
 .intro-card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:2rem 1.75rem; text-align:center; animation:fadeUp 0.35s ease; }
 .intro-title { font-family:var(--serif); font-size:22px; margin-bottom:10px; }
 .intro-desc { font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:1.5rem; }
 .intro-btn { width:100%; padding:14px; border-radius:12px; font-family:var(--sans); font-size:15px; font-weight:500; cursor:pointer; background:var(--accent); color:#fff; border:none; transition:background 0.15s; }
 .intro-btn:hover { background:#2d2d2d; }
-
 .toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(16px); background:var(--accent); color:#fff; padding:10px 22px; border-radius:20px; font-size:13px; opacity:0; transition:all 0.3s; pointer-events:none; white-space:nowrap; z-index:100; }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-
 @media (max-width:380px) {
   .choices, .r2grid { grid-template-columns: 1fr; }
   .hdr-title { font-size: 34px; }
@@ -171,7 +131,6 @@ body {
     <h1 class="hdr-title">This or <em>That</em></h1>
     <div class="hdr-sub" id="hdrDate"></div>
   </div>
-  <div class="streak" id="streakRow"></div>
   <div class="theme-pill" id="themePill"></div>
   <div class="prog" id="progRow" style="display:none;"></div>
   <div id="main"></div>
@@ -180,212 +139,787 @@ body {
 
 <script>
 // ─────────────────────────────────────────────────────────────────────────────
-// QUESTION BANK — 60 questions across 6 categories, deeply varied
-// Each question has branching: next_a and next_b point to next question keys
+// QUESTION BANK
 // ─────────────────────────────────────────────────────────────────────────────
+const TRAITS = [
+  "introvert", "extrovert",
+  "emotional", "logical",
+  "structured", "chaotic",
+  "secure", "avoidant"
+];
+
 const BANK = {
 
-  // ── LIFESTYLE ──────────────────────────────────────────────────────────────
-  L1: { text: "A completely free Saturday with zero plans. You...", a: "Guard it fiercely, do nothing", b: "Fill it with people and places", cat: "lifestyle", na: "M2", nb: "S2" },
-  L2: { text: "You're exhausted. Best way to recharge?", a: "Total silence, alone time", b: "Good food, good company", cat: "lifestyle", na: "M1", nb: "S1" },
-  L3: { text: "Your ideal living situation?", a: "Quiet place, just for me", b: "Loud house, always someone around", cat: "lifestyle", na: "A2", nb: "R2" },
-  L4: { text: "Morning alarm goes off. You...", a: "Snooze twice, ease into it", b: "Up immediately, get moving", cat: "lifestyle", na: "E1", nb: "A1" },
-  L5: { text: "Your relationship with sleep is more...", a: "Sacred. Non-negotiable.", b: "Flexible. Sleep when I can.", cat: "lifestyle", na: "M3", nb: "A3" },
-  L6: { text: "A long commute. You spend it...", a: "Headphones in, own world", b: "Watching people, thinking about them", cat: "lifestyle", na: "C1", nb: "R1" },
-  L7: { text: "Describe your phone screen right now.", a: "Minimal. Clean. Few apps.", b: "Chaotic. Everything open.", cat: "lifestyle", na: "M4", nb: "E3" },
-  L8: { text: "Your space when you're stressed looks...", a: "Even more organised than usual", b: "Complete disaster zone", cat: "lifestyle", na: "M2", nb: "E2" },
-  L9: { text: "You make decisions more by...", a: "Overthinking every angle", b: "Gut feeling, figure it out later", cat: "lifestyle", na: "M1", nb: "A2" },
-  L10: { text: "Describe your relationship with routines.", a: "Love them. They keep me sane.", b: "Hate them. I need variety.", cat: "lifestyle", na: "A1", nb: "C2" },
+  L1: {
+    hook: "Be honest. No one sees this.",
+    text: "It's Saturday. Nothing planned. You feel...",
+    a: "Genuinely relieved. Finally.",
+    b: "A little restless. I need something.",
+    cat: "lifestyle",
+    score: {
+      a: { introvert: 2, emotional: 1 },
+      b: { extrovert: 2, chaotic: 1 }
+    }
+  },
 
-  // ── MINDSET ────────────────────────────────────────────────────────────────
-  M1: { text: "You get critical feedback on something you made. First reaction?", a: "Sit with it, maybe spiral a bit", b: "Hear it, adapt, move forward", cat: "mindset", na: "E1", nb: "A1" },
-  M2: { text: "Your inner voice is mostly...", a: "A critic pushing you to do better", b: "A cheerleader backing every move", cat: "mindset", na: "E2", nb: "C1" },
-  M3: { text: "How do you handle uncertainty?", a: "Make a plan and stick to it", b: "Go with the flow and see", cat: "mindset", na: "A2", nb: "S1" },
-  M4: { text: "You failed at something important. You...", a: "Replay it for days, understand it fully", b: "Accept it, move on quickly", cat: "mindset", na: "E3", nb: "A3" },
-  M5: { text: "Which hits harder for you?", a: "Missing an opportunity", b: "Making the wrong choice", cat: "mindset", na: "R1", nb: "E1" },
-  M6: { text: "You're your harshest critic or your biggest fan?", a: "Harshest critic, always", b: "Biggest fan, I have to be", cat: "mindset", na: "E2", nb: "C2" },
-  M7: { text: "Glass half full or half empty — honestly?", a: "Half empty. I'm a realist.", b: "Half full. Always.", cat: "mindset", na: "M5", nb: "S2" },
-  M8: { text: "When things go wrong you tend to ask...", a: "What did I do wrong?", b: "What can I do differently next time?", cat: "mindset", na: "E1", nb: "A2" },
-  M9: { text: "Your biggest fear in life right now?", a: "Wasting time on the wrong things", b: "Never taking the risk at all", cat: "mindset", na: "A1", nb: "C1" },
-  M10: { text: "You trust people...", a: "Slowly. They have to earn it.", b: "Quickly. Until proven otherwise.", cat: "mindset", na: "R2", nb: "S1" },
+  L2: {
+    hook: "No right answer.",
+    text: "You're running on empty. What actually helps?",
+    a: "Disappear. Alone, quiet, nothing.",
+    b: "Being around people who don't need anything from me.",
+    cat: "lifestyle",
+    score: {
+      a: { introvert: 2, avoidant: 1 },
+      b: { extrovert: 1, secure: 1 }
+    }
+  },
 
-  // ── AMBITION ───────────────────────────────────────────────────────────────
-  A1: { text: "Build something slow and steady, or go all in and risk it?", a: "Slow and steady wins", b: "All in. Big risk.", cat: "ambition", na: "M3", nb: "C2" },
-  A2: { text: "You get a scary but real opportunity. You...", a: "Prepare more before jumping", b: "Jump before you're ready", cat: "ambition", na: "M1", nb: "S2" },
-  A3: { text: "What drives you more right now?", a: "Security and stability", b: "Growth and excitement", cat: "ambition", na: "L5", nb: "C1" },
-  A4: { text: "Your dream life looks more like...", a: "Simple, peaceful, truly yours", b: "Big, loud, world-changing", cat: "ambition", na: "L3", nb: "S3" },
-  A5: { text: "How do you feel about where you are right now?", a: "Behind. I should be further.", b: "On track. Building slowly.", cat: "ambition", na: "E2", nb: "M3" },
-  A6: { text: "You care more about...", a: "Depth — doing one thing really well", b: "Range — knowing a lot about many things", cat: "ambition", na: "C1", nb: "S1" },
-  A7: { text: "Work style that fits you better?", a: "Deep focus, long hours alone", b: "Short bursts, collaborative energy", cat: "ambition", na: "L1", nb: "S2" },
-  A8: { text: "Recognition matters to you...", a: "Not much. The work is the reward.", b: "A lot. I want people to see it.", cat: "ambition", na: "M6", nb: "S3" },
-  A9: { text: "You'd rather be known for...", a: "Being quietly excellent", b: "Being visibly impactful", cat: "ambition", na: "L6", nb: "C2" },
-  A10: { text: "Your relationship with money is more...", a: "Save everything. Security first.", b: "Spend on experiences. Life is now.", cat: "ambition", na: "M3", nb: "L4" },
+  L3: {
+    hook: "What you actually want.",
+    text: "Your ideal place feels more like...",
+    a: "Small, quiet, mine.",
+    b: "Loud, alive, people around.",
+    cat: "lifestyle",
+    score: {
+      a: { introvert: 2, structured: 1 },
+      b: { extrovert: 2, chaotic: 1 }
+    }
+  },
 
-  // ── RELATIONSHIPS ──────────────────────────────────────────────────────────
-  R1: { text: "Someone wrongs you. Your instinct?", a: "Let it go. Not worth the energy.", b: "Address it. Clear the air.", cat: "relationships", na: "M7", nb: "E1" },
-  R2: { text: "Your friendship style is more...", a: "One deep, ride-or-die connection", b: "Wide circle, always someone to call", cat: "relationships", na: "L1", nb: "S3" },
-  R3: { text: "When someone you love is upset, you...", a: "Give them space to process", b: "Show up immediately, no questions", cat: "relationships", na: "M10", nb: "S1" },
-  R4: { text: "How do you show love most naturally?", a: "Actions. Doing things for them.", b: "Words. Telling them exactly how I feel.", cat: "relationships", na: "L6", nb: "E3" },
-  R5: { text: "You'd rather have a friend who...", a: "Tells you hard truths you need to hear", b: "Holds space without judgment", cat: "relationships", na: "M1", nb: "E2" },
-  R6: { text: "In a conflict, you're more likely to...", a: "Go quiet and need time to think", b: "Talk it out immediately", cat: "relationships", na: "E1", nb: "S2" },
-  R7: { text: "You feel most connected to someone when...", a: "You can be completely silent together", b: "You can talk for hours nonstop", cat: "relationships", na: "L1", nb: "S1" },
-  R8: { text: "Red flag or green flag: someone who's hard to read?", a: "Red flag. I need to know where I stand.", b: "Green flag. Mystery is interesting.", cat: "relationships", na: "M10", nb: "C1" },
-  R9: { text: "How do you handle missing someone?", a: "Sit with it quietly", b: "Reach out immediately", cat: "relationships", na: "E2", nb: "S3" },
-  R10: { text: "Your love language is more about...", a: "Quality time and presence", b: "Touch and physical closeness", cat: "relationships", na: "L7", nb: "E3" },
+  L4: {
+    hook: "Be real.",
+    text: "The alarm goes off. What happens?",
+    a: "I delay it again and again.",
+    b: "I get up immediately.",
+    cat: "lifestyle",
+    score: {
+      a: { chaotic: 2 },
+      b: { structured: 2 }
+    }
+  },
 
-  // ── EMOTIONS ───────────────────────────────────────────────────────────────
-  E1: { text: "When something hurts, you process it...", a: "Alone. Internally. Slowly.", b: "Out loud. With people. Quickly.", cat: "emotions", na: "R3", nb: "S1" },
-  E2: { text: "Your default emotion when stressed is...", a: "Withdrawal. I go quiet.", b: "Restlessness. I can't sit still.", cat: "emotions", na: "L8", nb: "A2" },
-  E3: { text: "When you're really happy, you...", a: "Hold it close. It feels private.", b: "Tell everyone. Share it loudly.", cat: "emotions", na: "R4", nb: "S2" },
-  E4: { text: "How often do you cry?", a: "Rarely. Takes a lot to get there.", b: "More than most people probably know.", cat: "emotions", na: "M6", nb: "R5" },
-  E5: { text: "Anger for you looks more like...", a: "Cold silence and distance", b: "Immediate and direct reaction", cat: "emotions", na: "R6", nb: "M8" },
-  E6: { text: "You feel most like yourself when...", a: "Alone with no obligations", b: "Surrounded by people who get you", cat: "emotions", na: "L1", nb: "S3" },
-  E7: { text: "Which feeling is harder to shake?", a: "Disappointment in myself", b: "Disappointment from someone else", cat: "emotions", na: "M4", nb: "R5" },
-  E8: { text: "Nostalgia hits you...", a: "Often. You live in memories a lot.", b: "Rarely. You're more about right now.", cat: "emotions", na: "C1", nb: "A3" },
-  E9: { text: "You feel loneliest when...", a: "In a room full of people who don't get it", b: "Actually physically alone for too long", cat: "emotions", na: "R7", nb: "S1" },
-  E10: { text: "What's harder for you to say out loud?", a: "I need help", b: "I was wrong", cat: "emotions", na: "R3", nb: "M1" },
+  L5: {
+    hook: "Honestly.",
+    text: "Sleep is...",
+    a: "Non-negotiable.",
+    b: "Completely messed up.",
+    cat: "lifestyle",
+    score: {
+      a: { structured: 2 },
+      b: { chaotic: 2 }
+    }
+  },
 
-  // ── CREATIVITY & SOCIAL ────────────────────────────────────────────────────
-  C1: { text: "When you're bored, you tend to...", a: "Create something. Make anything.", b: "Consume something. Watch, read, scroll.", cat: "creativity", na: "A6", nb: "L6" },
-  C2: { text: "Your ideas come to you most when...", a: "Alone, completely quiet", b: "Mid-conversation, bouncing off others", cat: "creativity", na: "L1", nb: "S2" },
-  C3: { text: "You're more drawn to things that are...", a: "Deep and complex and layered", b: "Simple and clear and direct", cat: "creativity", na: "A6", nb: "M3" },
-  C4: { text: "How do you feel about routines in creative work?", a: "Essential. Structure enables freedom.", b: "Limiting. I need chaos to create.", cat: "creativity", na: "L10", nb: "E2" },
-  C5: { text: "Music for you is more...", a: "Emotional. A whole feeling.", b: "Background. Just vibes.", cat: "creativity", na: "E3", nb: "L6" },
+  M1: {
+    hook: "First instinct only.",
+    text: "Critical feedback hits you. You...",
+    a: "Keep thinking about it for hours",
+    b: "Take it and move on",
+    cat: "mindset",
+    score: {
+      a: { emotional: 2 },
+      b: { logical: 2 }
+    }
+  },
 
-  S1: { text: "At a party where you know nobody, you...", a: "Find one person and go deep", b: "Work the whole room slowly", cat: "social", na: "R2", nb: "A9" },
-  S2: { text: "Your energy around people is more...", a: "Reserved until I feel safe", b: "Open from the very first second", cat: "social", na: "M10", nb: "R4" },
-  S3: { text: "Group chat energy. You're the one who...", a: "Reads everything, replies rarely", b: "Sends voice notes nobody asked for", cat: "social", na: "L7", nb: "E3" },
-  S4: { text: "When someone cancels plans last minute, you feel...", a: "Secretly relieved honestly", b: "Genuinely disappointed", cat: "social", na: "L1", nb: "R3" },
-  S5: { text: "You post on social media...", a: "Almost never. Too personal.", b: "Whenever something feels worth sharing.", cat: "social", na: "L7", nb: "E3" },
+  M2: {
+    hook: "Which voice is louder?",
+    text: "Your inner voice is mostly...",
+    a: "Critical",
+    b: "Supportive",
+    cat: "mindset",
+    score: {
+      a: { emotional: 1, avoidant: 1 },
+      b: { secure: 2 }
+    }
+  },
+
+  M3: {
+    hook: "First thought.",
+    text: "Something uncertain is coming. You...",
+    a: "Plan everything",
+    b: "Figure it out on the way",
+    cat: "mindset",
+    score: {
+      a: { structured: 2 },
+      b: { chaotic: 2 }
+    }
+  },
+
+  M4: {
+    hook: "Stay with it.",
+    text: "You mess up something important",
+    a: "Replay it again and again",
+    b: "Move on quickly",
+    cat: "mindset",
+    score: {
+      a: { emotional: 2 },
+      b: { logical: 2 }
+    }
+  },
+
+  R1: {
+    hook: "Real instinct.",
+    text: "Someone hurts you",
+    a: "I let it go silently",
+    b: "I say something",
+    cat: "relationships",
+    score: {
+      a: { avoidant: 2 },
+      b: { secure: 2 }
+    }
+  },
+
+  R2: {
+    hook: "What you need.",
+    text: "Friendship for you is...",
+    a: "One deep connection",
+    b: "Many people around",
+    cat: "relationships",
+    score: {
+      a: { introvert: 2 },
+      b: { extrovert: 2 }
+    }
+  },
+
+  R3: {
+    hook: "What love looks like.",
+    text: "Someone is struggling",
+    a: "Give them space",
+    b: "Show up immediately",
+    cat: "relationships",
+    score: {
+      a: { avoidant: 1 },
+      b: { secure: 2 }
+    }
+  },
+
+  E1: {
+    hook: "Where do you go?",
+    text: "When things hurt",
+    a: "I deal with it alone",
+    b: "I talk to someone",
+    cat: "emotions",
+    score: {
+      a: { introvert: 1, avoidant: 1 },
+      b: { extrovert: 1, secure: 1 }
+    }
+  },
+
+  E2: {
+    hook: "Stress looks like...",
+    text: "When overwhelmed",
+    a: "I shut down",
+    b: "I stay busy",
+    cat: "emotions",
+    score: {
+      a: { avoidant: 2 },
+      b: { chaotic: 1 }
+    }
+  },
+
+  C1: {
+    hook: "Bored?",
+    text: "You...",
+    a: "Create something",
+    b: "Consume content",
+    cat: "creativity",
+    score: {
+      a: { structured: 1, logical: 1 },
+      b: { chaotic: 1 }
+    }
+  },
+
+  S1: {
+    hook: "Social instinct",
+    text: "New room full of strangers",
+    a: "Stick to one person",
+    b: "Talk to many",
+    cat: "social",
+    score: {
+      a: { introvert: 2 },
+      b: { extrovert: 2 }
+    }
+  },
+
+  S2: {
+    hook: "First vibe",
+    text: "Around new people",
+    a: "Reserved",
+    b: "Open immediately",
+    cat: "social",
+    score: {
+      a: { introvert: 2 },
+      b: { extrovert: 2 }
+    }
+  }
+
 };
 
+// Additional questions added to expand bank to 32 unique items
+BANK.A1 = {
+  hook: "Ambition check",
+  text: "When you set a goal, you usually...",
+  a: "Break it into tiny steps and schedule them.",
+  b: "Start now and adapt as you go.",
+  cat: "ambition",
+  score: { a: { structured: 2, logical: 1 }, b: { chaotic: 2, extrovert: 1 } }
+};
+
+BANK.A2 = {
+  hook: "Fast or slow",
+  text: "Progress for you is more satisfying when it's...",
+  a: "Measured and steady",
+  b: "Fast and visible",
+  cat: "ambition",
+  score: { a: { structured: 2 }, b: { chaotic: 2, extrovert: 1 } }
+};
+
+BANK.A3 = {
+  hook: "Public or private",
+  text: "You celebrate wins by...",
+  a: "Keeping them close to the people who matter.",
+  b: "Sharing them widely.",
+  cat: "ambition",
+  score: { a: { introvert: 1, secure: 1 }, b: { extrovert: 2 } }
+};
+
+BANK.A4 = {
+  hook: "Risk appetite",
+  text: "When an uncertain chance appears, you...",
+  a: "Research and hedge before moving.",
+  b: "Take it if it feels right in the moment.",
+  cat: "ambition",
+  score: { a: { logical: 2, structured: 1 }, b: { chaotic: 2, emotional: 1 } }
+};
+
+BANK.A5 = {
+  hook: "What drives you",
+  text: "Success to you looks like...",
+  a: "A clear, stable routine that builds over time.",
+  b: "A sense that you're learning fast and growing.",
+  cat: "ambition",
+  score: { a: { structured: 2 }, b: { chaotic: 1, extrovert: 1 } }
+};
+
+BANK.A8 = {
+  hook: "Recognition",
+  text: "You prefer praise that is...",
+  a: "Private and specific.",
+  b: "Public and broad.",
+  cat: "ambition",
+  score: { a: { introvert: 1, secure: 1 }, b: { extrovert: 2 } }
+};
+
+BANK.A9 = {
+  hook: "Take up space",
+  text: "When given attention, you usually...",
+  a: "Shrink back and let others speak.",
+  b: "Lean in and use it.",
+  cat: "ambition",
+  score: { a: { introvert: 2 }, b: { extrovert: 2 } }
+};
+
+BANK.R4 = {
+  hook: "Small acts",
+  text: "A sign someone cares is...",
+  a: "They remember something small you said.",
+  b: "They show up when things get hard.",
+  cat: "relationships",
+  score: { a: { introvert: 1, secure: 1 }, b: { secure: 2 } }
+};
+
+BANK.R7 = {
+  hook: "Long game",
+  text: "In friendships you value...",
+  a: "History and consistency.",
+  b: "Freshness and new energy.",
+  cat: "relationships",
+  score: { a: { structured: 1, introvert: 1 }, b: { extrovert: 1, chaotic: 1 } }
+};
+
+BANK.E4 = {
+  hook: "Mood shift",
+  text: "When your mood dips, you tend to...",
+  a: "Journal or think it through.",
+  b: "Call someone or go out.",
+  cat: "emotions",
+  score: { a: { introvert: 1, emotional: 1 }, b: { extrovert: 1, secure: 1 } }
+};
+
+BANK.E6 = {
+  hook: "What lifts you",
+  text: "You feel replenished after...",
+  a: "A slow, quiet hour alone.",
+  b: "A short, intense social burst.",
+  cat: "emotions",
+  score: { a: { introvert: 2, structured: 1 }, b: { extrovert: 2, chaotic: 1 } }
+};
+
+BANK.M6 = {
+  hook: "Self-vision",
+  text: "You see your future self as more...",
+  a: "Settled and skilled.",
+  b: "Curious and still learning.",
+  cat: "mindset",
+  score: { a: { structured: 2 }, b: { chaotic: 1, extrovert: 1 } }
+};
+
+BANK.M10 = {
+  hook: "Trust radar",
+  text: "You tend to give trust when someone is...",
+  a: "Consistent over time.",
+  b: "Vulnerable and honest quickly.",
+  cat: "mindset",
+  score: { a: { secure: 2 }, b: { emotional: 1, introvert: 1 } }
+};
+
+// End added questions
+
 // ─────────────────────────────────────────────────────────────────────────────
-// DAILY THEMES — 30 themes, one per day of month
+// DAILY THEMES
 // ─────────────────────────────────────────────────────────────────────────────
 const THEMES = [
   { theme: "how you carry yourself", display: "Today: how you carry yourself", start: "L4" },
   { theme: "your inner world", display: "Today: your inner world", start: "M2" },
   { theme: "how you love people", display: "Today: how you love people", start: "R4" },
-  { theme: "your relationship with ambition", display: "Today: ambition & drive", start: "A5" },
+  { theme: "ambition & drive", display: "Today: ambition & drive", start: "A5" },
   { theme: "how you feel things", display: "Today: how you feel things", start: "E1" },
   { theme: "your social energy", display: "Today: your social energy", start: "S1" },
-  { theme: "how you recharge", display: "Today: rest & recharge", start: "L2" },
+  { theme: "rest & recharge", display: "Today: rest & recharge", start: "L2" },
   { theme: "your creative side", display: "Today: your creative side", start: "C1" },
-  { theme: "how you handle pressure", display: "Today: pressure & resilience", start: "M1" },
-  { theme: "what drives you forward", display: "Today: what drives you", start: "A3" },
-  { theme: "your relationship with time", display: "Today: you and time", start: "L9" },
-  { theme: "how you connect with others", display: "Today: connection", start: "R7" },
-  { theme: "your emotional patterns", display: "Today: emotional patterns", start: "E4" },
-  { theme: "your confidence right now", display: "Today: confidence", start: "A8" },
-  { theme: "how you handle change", display: "Today: change & stability", start: "M3" },
-  { theme: "your relationship with yourself", display: "Today: you and yourself", start: "M6" },
-  { theme: "how you move through the world", display: "Today: how you move", start: "L6" },
-  { theme: "what you're building right now", display: "Today: what you're building", start: "A1" },
-  { theme: "your trust patterns", display: "Today: trust & safety", start: "M10" },
-  { theme: "how you deal with conflict", display: "Today: conflict & resolution", start: "R1" },
-  { theme: "your energy today", display: "Today: your energy", start: "L4" },
-  { theme: "what you need most right now", display: "Today: what you need", start: "E6" },
-  { theme: "how you show up for people", display: "Today: showing up", start: "R3" },
-  { theme: "your relationship with success", display: "Today: success & meaning", start: "A4" },
-  { theme: "how you process the hard stuff", display: "Today: processing hard things", start: "E7" },
-  { theme: "your instincts", display: "Today: instincts & gut", start: "L9" },
-  { theme: "how you take up space", display: "Today: taking up space", start: "A9" },
-  { theme: "your boundaries", display: "Today: boundaries", start: "R1" },
+  { theme: "pressure & resilience", display: "Today: pressure & resilience", start: "M1" },
+  { theme: "what drives you", display: "Today: what drives you", start: "A3" },
+  { theme: "you and time", display: "Today: you and time", start: "L9" },
+  { theme: "connection", display: "Today: connection", start: "R7" },
+  { theme: "emotional patterns", display: "Today: emotional patterns", start: "E4" },
+  { theme: "confidence", display: "Today: confidence", start: "A8" },
+  { theme: "change & stability", display: "Today: change & stability", start: "M3" },
+  { theme: "you and yourself", display: "Today: you and yourself", start: "M6" },
+  { theme: "how you move", display: "Today: how you move", start: "L6" },
+  { theme: "what you're building", display: "Today: what you're building", start: "A1" },
+  { theme: "trust & safety", display: "Today: trust & safety", start: "M10" },
+  { theme: "conflict & resolution", display: "Today: conflict & resolution", start: "R1" },
+  { theme: "your energy", display: "Today: your energy", start: "L4" },
+  { theme: "what you need", display: "Today: what you need", start: "E6" },
+  { theme: "showing up", display: "Today: showing up", start: "R3" },
+  { theme: "success & meaning", display: "Today: success & meaning", start: "A4" },
+  { theme: "processing hard things", display: "Today: processing hard things", start: "E7" },
+  { theme: "instincts & gut", display: "Today: instincts & gut", start: "L9" },
+  { theme: "taking up space", display: "Today: taking up space", start: "A9" },
+  { theme: "boundaries", display: "Today: boundaries", start: "R1" },
   { theme: "what makes you feel alive", display: "Today: what makes you feel alive", start: "E6" },
   { theme: "how you see yourself", display: "Today: how you see yourself", start: "M6" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
+// RESULT ENGINE — 28 hand-crafted types, zero API cost, instant
+// Each result is written with real emotional specificity
+// ─────────────────────────────────────────────────────────────────────────────
+const RESULTS = [
+  {
+    match: (a, cats) => a >= 4 && cats.emotions >= 2,
+    type: "the one who keeps everything inside",
+    desc: "You experience things deeply and privately. You've probably felt something today that nobody around you would guess — and that's exactly how you prefer it. The world gets the curated version. Your inner world is a different story entirely.",
+    insight: "You don't have a wall up. You have a whole filing system — and you decide who gets access.",
+    tension: "The part of you that wants to share things and the part that's scared of being misunderstood are constantly negotiating.",
+    action: "Send one voice note tonight to someone who'd want to know how you're actually doing.",
+    energy_a: "still and private", energy_b: "open and expressive", energy_pct: 18,
+    keywords: ["private", "observant", "deep-feeling"],
+    pref: {
+      introvert: 2,
+      emotional: 2,
+      avoidant: 1
+    }
+  },
+  {
+    match: (a, cats) => a >= 4 && cats.mindset >= 2,
+    type: "the one who thinks before everything",
+    desc: "You have plans for your plans. You probably already know how tomorrow is going to go — and part of you needs that. It's not anxiety, it's a love language you have with yourself. Uncertainty doesn't scare you; it just means you haven't planned for it yet.",
+    insight: "You tell yourself you're being careful. Sometimes you're just afraid of what happens if you stop overthinking.",
+    tension: "You want to be spontaneous. You also want to have researched the spontaneous thing first.",
+    action: "Do one small thing today without planning it, researching it, or telling anyone first.",
+    energy_a: "measured, careful", energy_b: "loose and improvised", energy_pct: 15,
+    keywords: ["analytical", "prepared", "self-aware"]
+  },
+  {
+    match: (a, cats) => a >= 4 && cats.relationships >= 2,
+    type: "the one who takes forever to let anyone in",
+    desc: "You love deeply but slowly. There are maybe three people in your life who actually know you — and you chose them very carefully. To everyone else you're friendly, present, fine. But that's not the same as being known, and you know the difference.",
+    insight: "You're not cold. You're selective. And you're still deciding whether most people are worth the full version of you.",
+    tension: "You want more real connection and you're also the main reason you don't have more of it.",
+    action: "Tell someone something small but real that you'd normally keep to yourself.",
+    energy_a: "guarded and deliberate", energy_b: "warm and open", energy_pct: 22,
+    keywords: ["loyal", "selective", "quietly warm"]
+  },
+  {
+    match: (a, cats) => a >= 4 && cats.ambition >= 2,
+    type: "the one who's hardest on themselves",
+    desc: "You hold yourself to a standard you'd never apply to someone else. When things go well, you wonder if you got lucky. When things go wrong, you replay it privately for days. You're incredibly capable — and incredibly convinced you're not doing enough.",
+    insight: "The bar you set for yourself is so high that even your wins feel like almost-wins.",
+    tension: "You want to rest but your brain keeps asking if you've really earned it yet.",
+    action: "Name one thing you did well this week — out loud or in writing — without immediately adding a 'but'.",
+    energy_a: "self-critical, driven", energy_b: "easy on yourself", energy_pct: 20,
+    keywords: ["high standards", "driven", "hard on self"]
+  },
+  {
+    match: (a, cats) => a <= 1 && cats.social >= 2,
+    type: "the one who makes every room feel like home",
+    desc: "You have an energy that makes people feel immediately comfortable. You remember the small things — how someone takes their coffee, the name of their sibling, the thing they were nervous about. People feel seen around you and most of them don't know why.",
+    insight: "You give people a version of themselves they didn't know they needed to see.",
+    tension: "You take care of everyone else's energy. Who checks on yours?",
+    action: "Tell someone specifically what you appreciate about them. Not vague. Specific.",
+    energy_a: "alone and quiet", energy_b: "lit up around people", energy_pct: 82,
+    keywords: ["warm", "magnetic", "present"]
+  },
+  {
+    match: (a, cats) => a <= 1 && cats.emotions >= 2,
+    type: "the one who feels everything and acts on it",
+    desc: "You're wired for now. You feel things quickly, respond quickly, and you don't really see the point in holding back. People call you intense. You'd call it honest. The difference matters to you more than they know.",
+    insight: "You're not reckless. You've just decided that feeling things fully is better than feeling them safely.",
+    tension: "Sometimes you say things you mean completely and the other person isn't ready to hear them yet.",
+    action: "Do one thing today just because it sounds fun. No justification needed.",
+    energy_a: "held back, measured", energy_b: "immediate and full", energy_pct: 85,
+    keywords: ["spontaneous", "expressive", "all-in"]
+  },
+  {
+    match: (a, cats) => a <= 1 && cats.relationships >= 2,
+    type: "the one who figures things out by saying them",
+    desc: "You think out loud. You process by talking. You've probably called someone to think through something that wasn't even a problem yet — just to hear yourself say it. People in your life know where you stand because you tell them. Clearly. Often.",
+    insight: "Other people's silences make you nervous in a way you've never fully explained.",
+    tension: "You assume that if people wanted you to know something, they'd say it. They don't always work the same way.",
+    action: "Send a voice note instead of a text today. Let yourself just talk through it.",
+    energy_a: "quiet and internal", energy_b: "verbal and immediate", energy_pct: 80,
+    keywords: ["expressive", "direct", "energetic"]
+  },
+  {
+    match: (a, cats) => a <= 1 && cats.ambition >= 2,
+    type: "the one who moves before they're ready",
+    desc: "You've started things before you had a plan and mostly it worked out. Not always — but you'd rather fail at something real than succeed at something safe. The people around you find this inspiring or exhausting, and sometimes both at once.",
+    insight: "The version of you that thinks it through has never produced something the version who just went for it didn't.",
+    tension: "You sometimes confuse speed with momentum. They're not always the same thing.",
+    action: "Send the thing you've been drafting. Post the thing you've been sitting on. Today.",
+    energy_a: "patient and prepared", energy_b: "first-mover energy", energy_pct: 83,
+    keywords: ["bold", "action-first", "high-velocity"]
+  },
+  {
+    match: (a, cats) => a === 3 && cats.emotions >= 1 && cats.social >= 1,
+    type: "the one who contains two entirely different people",
+    desc: "You're simultaneously the person who wants to be left completely alone and the person who gets lonely when everyone leaves. You need silence to recharge and then immediately fill it with people. You're not indecisive — you're genuinely both, and that's harder to explain than it sounds.",
+    insight: "The version of you that needs people and the version that needs to be alone aren't in conflict. They're taking shifts.",
+    tension: "You sometimes isolate when you need connection, and reach out when you actually need space. The signals get crossed.",
+    action: "Notice what you actually need right now — not what you think you should want.",
+    energy_a: "turned inward", energy_b: "turned outward", energy_pct: 50,
+    keywords: ["layered", "adaptive", "genuinely both"]
+  },
+  {
+    match: (a, cats) => a === 3 && cats.ambition >= 1 && cats.mindset >= 1,
+    type: "the one who dreams big and moves carefully",
+    desc: "You have enormous things you want to do — you just want to do them right. You're not afraid of the destination, you're cautious about the road. People might read that as hesitation. It's actually love for the thing you're building.",
+    insight: "You're not scared of failing. You're scared of rushing something that deserves to be done properly.",
+    tension: "The careful part of you can become a reason to never actually start. The dreaming part knows this.",
+    action: "Write down the next single step — not the whole plan. Just the step.",
+    energy_a: "careful and grounded", energy_b: "big-picture, bold", energy_pct: 45,
+    keywords: ["visionary", "intentional", "quietly ambitious"]
+  },
+  {
+    match: (a, cats) => a === 2 && cats.emotions >= 2,
+    type: "the one who notices everything they don't say",
+    desc: "You pick up on things people don't intend to show. The shift in someone's tone. The thing they didn't mention. The micro-expression that lasted half a second. You process all of it quietly. People think you're calm. You're actually running a constant analysis.",
+    insight: "You understand people better than they understand themselves, and you've decided that's more responsibility than reward.",
+    tension: "You see when something is wrong before anyone names it. And then you have to decide whether to say something.",
+    action: "Tell someone you appreciate them today. Use the specific thing you've noticed. Let it land.",
+    energy_a: "observing, absorbing", energy_b: "reactive, verbal", energy_pct: 28,
+    keywords: ["perceptive", "quiet observer", "emotionally intelligent"]
+  },
+  {
+    match: (a, cats) => a === 3 && cats.mindset >= 2,
+    type: "the one whose brain doesn't really switch off",
+    desc: "Your best ideas come at bad hours — in bed, in the shower, mid-conversation about something else. Worry and creativity use the same machinery in you, which makes you brilliant and also makes rest genuinely hard. You've probably solved problems you haven't had yet.",
+    insight: "Your brain is excellent at finding all the ways something could go wrong. It's less practiced at letting things just be okay.",
+    tension: "You're not anxious — you're just very online internally. The difference is smaller than it sounds.",
+    action: "Write one thing down before bed tonight so your brain can stop holding it.",
+    energy_a: "still body, busy mind", energy_b: "present and switched off", energy_pct: 38,
+    keywords: ["analytical", "night-thinker", "internal processor"]
+  },
+  {
+    match: (a, cats) => a === 2 && cats.relationships >= 2,
+    type: "the one everyone calls when it actually matters",
+    desc: "You're not the loudest person. You're the reliable one. You show up. You follow through. You check in when other people forget. People in your life trust you in a way that's hard to explain — it's just accumulated proof that you mean what you say.",
+    insight: "You've been there for people in ways they haven't had to reciprocate yet. You're keeping score less than you think.",
+    tension: "Being reliable is beautiful until you realise nobody's made sure you have someone to call.",
+    action: "Ask for something today. Let someone show up for you.",
+    energy_a: "steady and grounded", energy_b: "spontaneous, unplanned", energy_pct: 35,
+    keywords: ["reliable", "quietly devoted", "grounding presence"]
+  },
+  {
+    match: (a, cats) => a <= 2 && cats.lifestyle >= 2 && cats.social >= 1,
+    type: "the one who lives like the plan is overrated",
+    desc: "Your life doesn't really look like anyone else's and you've mostly stopped explaining it. Plans shift. Moods shift. You show up differently depending on the day and you trust that version of yourself more than the scheduled one. Not everyone gets it. That's okay.",
+    insight: "The chaos isn't carelessness. It's confidence that you'll figure it out — because you always have.",
+    tension: "You sometimes let yourself down with the same flexibility you love yourself for.",
+    action: "Make one promise to yourself today and keep exactly that one.",
+    energy_a: "structured and certain", energy_b: "loose and in motion", energy_pct: 75,
+    keywords: ["fluid", "in-the-moment", "self-trusting"]
+  },
+  {
+    match: (a, cats) => a >= 3 && cats.ambition >= 2 && cats.social >= 1,
+    type: "the one who does the work and skips the announcement",
+    desc: "You're building something. You just don't feel the need to narrate it. While some people post about their goals, you're quietly making progress on yours. You don't need validation to keep going — you're not even sure you'd know what to do with it.",
+    insight: "You've achieved things people haven't noticed yet. Which means even people close to you probably don't fully know you.",
+    tension: "Not wanting attention is different from not wanting to be seen. Sometimes you do want to be seen.",
+    action: "Share one thing you're working on with someone who'd genuinely care.",
+    energy_a: "private, self-contained", energy_b: "visible and expressive", energy_pct: 25,
+    keywords: ["self-motivated", "understated", "quietly driven"]
+  },
+  {
+    match: (a, cats) => a === 3 && cats.emotions >= 1 && cats.mindset >= 1,
+    type: "the one who feels it and then thinks about feeling it",
+    desc: "You have two systems running simultaneously. The feeling arrives first, then the analysis starts immediately after. By the time you've processed what you feel, you've also explained it, questioned it, and worried it's too much. You're very self-aware. That's both useful and exhausting.",
+    insight: "You understand your own emotions better than most people ever will — and you still manage to confuse yourself with them.",
+    tension: "Knowing why you feel something doesn't always make the feeling smaller.",
+    action: "Let yourself feel something today without immediately explaining it to yourself.",
+    energy_a: "internal, analytical", energy_b: "expressive, spontaneous", energy_pct: 42,
+    keywords: ["self-aware", "emotionally literate", "head-heart conflict"]
+  },
+  {
+    match: (a, cats) => (a === 2 || a === 3) && cats.social >= 1 && cats.relationships >= 1,
+    type: "the one who can do both but chooses carefully",
+    desc: "You're good with people. You can read a room, hold a conversation, show up. You just don't want to do it all the time, with everyone. Your social energy is real — you just have full control over when you spend it, and you're protective of that.",
+    insight: "People think you're introverted because they only see you when you've already used up your want-to-be-here.",
+    tension: "You say yes to things you don't want to do more than you admit — then wonder why you're drained.",
+    action: "Cancel something this week that you said yes to out of obligation, not desire.",
+    energy_a: "selective, private", energy_b: "on, warm, social", energy_pct: 48,
+    keywords: ["discerning", "adaptable", "socially controlled"]
+  },
+  {
+    match: (a, cats) => a >= 3 && cats.relationships >= 2,
+    type: "the one who holds everyone together without being asked",
+    desc: "You're probably the person people call when something goes wrong. Not because you signed up for it — because somewhere along the way you became the one who knows how to handle things. You're good in a crisis. You just rarely tell anyone when you're in one.",
+    insight: "You've held space for people in their worst moments, and you'd struggle to think of the last time someone did that for you.",
+    tension: "You've made yourself so capable that people forget you're also sometimes not okay.",
+    action: "Tell one person today what's actually going on with you. Not the fine version. The real one.",
+    energy_a: "the one holding it", energy_b: "letting someone else hold it", energy_pct: 30,
+    keywords: ["protective", "capable", "quietly exhausted"]
+  },
+  {
+    match: (a, cats) => a >= 3 && cats.creativity >= 1 && cats.emotions >= 1,
+    type: "the one who creates things nobody sees",
+    desc: "You make things. Write things, imagine things, build things in your head. Most of it never gets shared. Partly because it feels too personal. Partly because judgment would feel worse than the silence. There's a whole interior world you haven't shown anyone.",
+    insight: "The things you make alone, when nobody's watching, are usually the most honest things about you.",
+    tension: "You want your work to land — but you're terrified of the moment before you know if it does.",
+    action: "Share one thing you made with exactly one person. Not the internet. One person.",
+    energy_a: "creating alone, private", energy_b: "performing, sharing", energy_pct: 22,
+    keywords: ["creative", "private", "self-expressive"]
+  },
+  {
+    match: (a, cats) => a === 2 && cats.mindset >= 1 && cats.emotions >= 1,
+    type: "the one who feels deeply and pretends not to",
+    desc: "You've built a practical, clear-eyed version of yourself that you show to most people. That version is real — you are logical, you do see clearly. But underneath it there's a much softer person who cares about things far more than they let on.",
+    insight: "You call it being realistic. Sometimes it's actually just protection.",
+    tension: "You've dismissed your own feelings as irrational enough times that you've gotten very good at it.",
+    action: "Let yourself care about something today without immediately explaining why it's probably fine.",
+    energy_a: "logical, matter-of-fact", energy_b: "open, feeling-first", energy_pct: 35,
+    keywords: ["grounded", "privately tender", "self-protecting"]
+  },
+  {
+    match: (a, cats) => a === 3 && cats.lifestyle >= 1 && cats.mindset >= 1,
+    type: "the one who comes alive when everyone else winds down",
+    desc: "There's a version of you that exists after midnight that very few people know. More honest. Less filtered. More alive, somehow. The daytime version is functional and fine — but the late version, that's when you actually feel like yourself.",
+    insight: "You've had conversations at 2am that changed how you see things. You keep that standard for everything now.",
+    tension: "The world runs on daytime hours and you're quietly at war with that.",
+    action: "Protect one hour tonight for yourself. Not for productivity. Just for being.",
+    energy_a: "slow to start", energy_b: "fully alive", energy_pct: 40,
+    keywords: ["nocturnal", "honest in slow moments", "depth-seeker"]
+  },
+  {
+    match: (a, cats) => a <= 2 && cats.relationships >= 2,
+    type: "the one who actually follows through",
+    desc: "You said you'd be there and you were. You said you'd remember and you did. In a world where people flake and cancel, you're the one who shows up. That sounds small. It isn't. It's quietly the most important thing about you to the people who matter.",
+    insight: "People feel safe around you in a way they can't quite explain. It's just this: you mean what you say.",
+    tension: "You extend this to people who don't do the same for you, and you've started to notice.",
+    action: "Do something for yourself today with the same reliability you bring to everyone else.",
+    energy_a: "committed, grounded", energy_b: "free and unplanned", energy_pct: 38,
+    keywords: ["dependable", "present", "quietly devoted"]
+  },
+  {
+    match: (a, cats) => (a === 2 || a === 3) && cats.emotions >= 2,
+    type: "the one who's stronger than they look and softer than they admit",
+    desc: "You feel things that most people don't pick up on — subtle shifts, unspoken tensions, the weight of other people's moods. You've learned to carry it quietly because somewhere you were told that being sensitive was the same as being weak. It isn't.",
+    insight: "The thing people call too sensitive is usually just too honest for a world that's learned to numb itself.",
+    tension: "You absorb things from other people's lives that aren't yours to carry — and you don't know how to put them down.",
+    action: "Identify one thing you're carrying that belongs to someone else. Put it down today.",
+    energy_a: "absorbing, feeling", energy_b: "boundaried, protected", energy_pct: 32,
+    keywords: ["empathic", "quietly resilient", "deeply feeling"]
+  },
+  {
+    match: (a, cats) => a >= 3 && cats.lifestyle >= 2,
+    type: "the one who figured out how to not need anyone",
+    desc: "You've built a life where you can function on your own, and you're quietly proud of that. You're not lonely — you're selective. You don't need constant external input to know what you want or who you are. That kind of self-reliance took time to build.",
+    insight: "You got so good at not needing people that sometimes you don't let yourself want them either.",
+    tension: "Independence is a strength until it becomes a way of pre-empting rejection.",
+    action: "Ask for something today. Let someone give you something. Let that be okay.",
+    energy_a: "self-contained, self-reliant", energy_b: "interdependent, open", energy_pct: 20,
+    keywords: ["autonomous", "self-sufficient", "quietly guarded"]
+  },
+  {
+    match: (a, cats) => a === 2 && cats.ambition >= 1 && cats.lifestyle >= 1,
+    type: "the one who's in the middle of something they can't name yet",
+    desc: "You're in a period that doesn't have a clean label. You know what you've left behind. You don't fully know what you're building toward. That in-between space is uncomfortable — and also secretly necessary, even when it doesn't feel like it.",
+    insight: "You're not lost. You're in the part of the story that feels like nothing is happening — right before everything does.",
+    tension: "You're comparing your in-between to other people's highlight reels and it's making the middle feel worse than it is.",
+    action: "Write down three things that are quietly going right. Not big things. Just real ones.",
+    energy_a: "processing, still", energy_b: "moving, certain", energy_pct: 50,
+    keywords: ["transitioning", "self-searching", "becoming"]
+  },
+  {
+    match: (a, cats) => a >= 3 && cats.creativity >= 1 && cats.mindset >= 1,
+    type: "the one who needs things to mean something",
+    desc: "Small talk genuinely pains you. You'd rather have one real conversation than ten polished ones. You're drawn to things with layers — music that hits weird, ideas that take time, people who are hard to read. You're not elitist. You're just allergic to going through the motions.",
+    insight: "You're not looking for perfect — you're looking for real. Those are completely different things.",
+    tension: "Your standards for depth can make ordinary moments feel insufficient when they don't have to.",
+    action: "Find something ordinary today and give it your full attention. Just that. Nothing more.",
+    energy_a: "searching for meaning", energy_b: "just here, present", energy_pct: 28,
+    keywords: ["depth-seeker", "meaning-driven", "quietly intense"]
+  },
+  {
+    match: (a, cats) => (a === 2 || a === 3) && cats.mindset >= 1 && cats.ambition >= 1,
+    type: "the one who's been through it and kept going anyway",
+    desc: "There's a groundedness to you that didn't come free. You've had things not work out. You've disappointed yourself. You've been in situations that required you to adapt, and you did. That history lives in you quietly — as steadiness, not as armour.",
+    insight: "You've survived the things you thought you wouldn't. It's made you very hard to permanently rattle.",
+    tension: "Being resilient doesn't mean you're okay with everything. Sometimes it just means you've gotten good at absorbing.",
+    action: "Give yourself credit today for one thing that was actually hard.",
+    energy_a: "enduring, grounded", energy_b: "open, still building", energy_pct: 42,
+    keywords: ["grounded", "quietly tough", "adaptive"]
+  },
+  {
+    match: (a, cats) => a >= 3 && cats.social >= 1 && cats.emotions >= 1,
+    type: "the one who watches more than they speak",
+    desc: "You've learned more from listening than most people have from talking. You're in rooms and you're watching — not because you have nothing to say, but because you know what you get if you wait. People reveal themselves. You notice things they never intended to show.",
+    insight: "The things you keep to yourself in conversations are often the most interesting parts of you.",
+    tension: "Watching is safe. Being watched — actually seen — is a different thing entirely.",
+    action: "Say the thing in the room today that you would normally just think.",
+    energy_a: "watching, processing", energy_b: "visible, participating", energy_pct: 25,
+    keywords: ["observant", "intentional speaker", "perceptive"]
+  },
+  // DEFAULT — always matches last
+  {
+    match: () => true,
+    type: "the one who holds two things at once",
+    desc: "You contain contradictions and you've mostly made peace with that. You need people and you need to be left alone. You want to leap and you want to be sure. You're not indecisive — you're genuinely both, and that's rarer and harder than it sounds.",
+    insight: "You don't need to pick a lane. The people who really know you understand you've got several.",
+    tension: "You can see every side so clearly that you sometimes struggle to just pick one and move.",
+    action: "Make one decision today without consulting anyone. Trust the version of you that already knows.",
+    energy_a: "grounded and still", energy_b: "open and in motion", energy_pct: 50,
+    keywords: ["balanced", "adaptive", "layered"]
+  }
+];
+
+function getRandomQuestion() {
+  const keys = Object.keys(BANK);
+  const remaining = keys.filter(k => !state.path.includes(k));
+  if (remaining.length === 0) {
+    // all questions used in this session — pick any key but avoid immediate repeat
+    const last = state.path[state.path.length - 1];
+    const candidates = keys.filter(k => k !== last);
+    if (candidates.length === 0) return last || keys[0];
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+  return remaining[Math.floor(Math.random() * remaining.length)];
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SCORING — maps answer pattern to a personality result
+// Normalizes per-result scores so types with larger pref weights aren't unfairly favored.
+// ─────────────────────────────────────────────────────────────────────────────
+function computeResult() {
+  const t = state.traits;
+
+  let best = RESULTS[0];
+  let bestScore = -Infinity;
+
+  for (let r of RESULTS) {
+    let raw = 0;
+    let prefSum = 0;
+
+    if (r.pref) {
+      for (let key in r.pref) {
+        raw += (t[key] || 0) * r.pref[key];
+        prefSum += r.pref[key];
+      }
+    }
+
+    // normalize by the maximum possible contribution for this result
+    // assume max per-question trait weight is 2 (matches BANK usage)
+    const maxPerAnswer = 2;
+    const denom = (prefSum * (state.total * maxPerAnswer)) || 1;
+    const score = raw / denom;
+
+    if (score > bestScore) {
+      bestScore = score;
+      best = r;
+    }
+  }
+
+  return best;
+}
+// ─────────────────────────────────────────────────────────────────────────────
 // STATE
 // ─────────────────────────────────────────────────────────────────────────────
-const TOTAL = 5;
+// session quiz length will be randomized per user so people don't all get the same
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 let state = {
   todayTheme: null,
-  path: [],        // array of question keys visited
-  answers: [],     // 'a' or 'b'
+  path: [],
+  answers: [],
   step: 0,
-  result: null
+  total: Math.min(5, Object.keys(BANK).length), // default; will be set in startQuiz
+  result: null,
+  traits: {}
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// UTILS
-// ─────────────────────────────────────────────────────────────────────────────
+// initialize traits
+TRAITS.forEach(t => state.traits[t] = 0);
+
 function todayKey() { return new Date().toDateString(); }
-
-function getTodayTheme() {
-  const day = new Date().getDate();
-  return THEMES[(day - 1) % THEMES.length];
-}
-
-function getStreak() {
-  try {
-    const today = todayKey();
-    const last  = localStorage.getItem('tot_last');
-    let s = parseInt(localStorage.getItem('tot_streak') || '0');
-    if (last === today) return s;
-    const yest = new Date(); yest.setDate(yest.getDate() - 1);
-    s = (last === yest.toDateString()) ? s + 1 : 1;
-    localStorage.setItem('tot_streak', s);
-    localStorage.setItem('tot_last', today);
-    return s;
-  } catch(e) { return 1; }
-}
-
-function saveSession(data) {
-  try { localStorage.setItem('tot_day_' + todayKey(), JSON.stringify(data)); } catch(e) {}
-}
-
-function loadSession() {
-  try { const s = localStorage.getItem('tot_day_' + todayKey()); return s ? JSON.parse(s) : null; } catch(e) { return null; }
-}
-
-function renderStreak() {
-  const s = getStreak();
-  const row = document.getElementById('streakRow');
-  let h = '';
-  for (let i = 0; i < 7; i++) h += `<div class="s-pip ${i < s ? 'on':''}"></div>`;
-  h += `<span class="s-txt">${s} day streak</span>`;
-  row.innerHTML = h;
-}
+function getTodayTheme() { return THEMES[(new Date().getDate() - 1) % THEMES.length]; }
+function saveSession(d) { try { localStorage.setItem('tot_day_' + todayKey(), JSON.stringify(d)); } catch(e) {} }
+function loadSession() { try { const s = localStorage.getItem('tot_day_' + todayKey()); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
 function renderProgress() {
   const row = document.getElementById('progRow');
   row.style.display = 'flex';
   let h = '';
-  for (let i = 0; i < TOTAL; i++) {
+  for (let i = 0; i < state.total; i++) {
     let cls = i < state.step ? 'done' : i === state.step ? 'cur' : '';
     h += `<div class="prog-seg ${cls}"></div>`;
   }
   row.innerHTML = h;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// QUIZ FLOW
-// ─────────────────────────────────────────────────────────────────────────────
 function startQuiz() {
   state.todayTheme = getTodayTheme();
-  state.path   = [state.todayTheme.start];
-  state.answers = [];
-  state.step   = 0;
-  state.result = null;
-
+  // choose a per-session quiz length (min 3, max 7 or BANK size)
+  const minLen = 3; const maxLen = 7;
+  state.total = Math.min(Object.keys(BANK).length, randInt(minLen, maxLen));
+  state.path = [getRandomQuestion()];
+  state.answers = []; state.step = 0; state.result = null;
   document.getElementById('themePill').innerHTML = `<span>${state.todayTheme.display}</span>`;
-  renderProgress();
-  renderQuestion();
+  renderProgress(); renderQuestion();
 }
 
 function renderQuestion() {
   const key = state.path[state.step];
-  const q   = BANK[key];
-  if (!q) { generateResult(); return; }
-
+  const q = BANK[key];
+  if (!q) { showResult(); return; }
   renderProgress();
   document.getElementById('main').innerHTML = `
     <div class="q-card">
       <div class="q-top">
-        <span class="q-step">Question ${state.step + 1} of ${TOTAL}</span>
+        <span class="q-step">Question ${state.step + 1} of ${state.total}</span>
         <span class="q-cat">${q.cat}</span>
       </div>
+      <div class="q-hook">${q.hook}</div>
       <div class="q-text">${q.text}</div>
       <div class="choices">
         <button class="ch" id="chA" onclick="pick('a')">${q.a}</button>
@@ -398,8 +932,16 @@ function renderQuestion() {
 function pick(side) {
   state.answers.push(side);
   const current = BANK[state.path[state.step]];
-  const nextKey = side === 'a' ? current.na : current.nb;
-  if (state.step + 1 < TOTAL) state.path.push(nextKey);
+
+  // apply trait scoring
+const scoring = current.score[side];
+for (let key in scoring) {
+  state.traits[key] += scoring[key];
+}
+if (state.step + 1 < state.total) {
+  const nextKey = getRandomQuestion();
+  state.path.push(nextKey);
+}
 
   const picked = side === 'a' ? 'chA' : 'chB';
   const other  = side === 'a' ? 'chB' : 'chA';
@@ -410,121 +952,19 @@ function pick(side) {
 
   setTimeout(() => {
     state.step++;
-    if (state.step < TOTAL) renderQuestion();
-    else generateResult();
+    if (state.step < state.total) renderQuestion();
+    else showResult();
   }, 320);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// RESULT — single AI call
-// ─────────────────────────────────────────────────────────────────────────────
-const RESULT_MESSAGES = [
-  "Reading your choices...",
-  "Finding the pattern...",
-  "Writing something just for you...",
-  "Almost there..."
-];
-
-async function generateResult() {
+function showResult() {
   document.getElementById('progRow').style.display = 'none';
-  document.getElementById('main').innerHTML = `
-    <div class="result-loading">
-      <div class="spinner"></div>
-      <div class="rl-title">Figuring you out</div>
-      <div class="rl-sub">This takes a few seconds.<br>Your result is being written for you specifically.</div>
-      <div class="rl-msgs"><div class="rl-msg" id="rlMsg">${RESULT_MESSAGES[0]}</div></div>
-    </div>`;
-
-  let msgIdx = 0;
-  const msgInterval = setInterval(() => {
-    msgIdx = (msgIdx + 1) % RESULT_MESSAGES.length;
-    const el = document.getElementById('rlMsg');
-    if (el) el.textContent = RESULT_MESSAGES[msgIdx];
-  }, 1800);
-
-  const fullPath = state.path.map((key, i) => {
-    const q = BANK[key];
-    if (!q) return null;
-    return {
-      question: q.text,
-      category: q.cat,
-      picked: state.answers[i] === 'a' ? q.a : q.b,
-      not_picked: state.answers[i] === 'a' ? q.b : q.a
-    };
-  }).filter(Boolean);
-
-  const prompt = `A person just took a "This or That" personality quiz. Today's theme: "${state.todayTheme.theme}".
-
-Their exact path — every question and what they chose:
-${fullPath.map((p,i) => `Q${i+1} [${p.category}]: "${p.question}"
-→ Chose: "${p.picked}"  |  Didn't choose: "${p.not_picked}"`).join('\n\n')}
-
-Write a personal, specific personality result for TODAY. This person is aged 15-25.
-
-Rules:
-- "type" — a poetic 5–8 word phrase that captures who this person is TODAY. Not a generic label. Something specific like "the one who holds it all quietly" or "always first to feel, last to show it". Evocative, a little surprising.
-- "desc" — 2–3 sentences. Should feel like it was written by someone who actually knows them. Reference what their choices reveal without directly quoting the questions. Warm, specific, a little unexpected.
-- "insight" — ONE sentence that feels uncomfortably accurate. The kind of thing they'd screenshot and send to their best friend saying "how does it know". Make it land.
-- "action" — one small, concrete, doable thing for TODAY that matches their energy. Under 18 words. Not generic advice.
-- "energy_a" — 2–3 word label for their quieter/calmer side
-- "energy_b" — 2–3 word label for their bolder/louder side  
-- "energy_pct" — number 15–85 showing where they sit on that spectrum
-- "keywords" — exactly 3 short traits that describe them today (single words or 2-word phrases)
-
-Return ONLY this JSON, nothing else:
-{
-  "type": "...",
-  "desc": "...",
-  "insight": "...",
-  "action": "...",
-  "energy_a": "...",
-  "energy_b": "...",
-  "energy_pct": 50,
-  "keywords": ["...", "...", "..."]
-}`;
-
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 800,
-        system: "You are a deeply empathetic personality writer for a daily quiz app. Return valid JSON only. No markdown, no backticks, no extra text.",
-        messages: [{ role: "user", content: prompt }]
-      })
-    });
-    clearInterval(msgInterval);
-    const data = await res.json();
-    const raw  = data.content.map(c => c.text || '').join('').trim();
-    const r    = JSON.parse(raw.replace(/```json|```/g,'').trim());
-    state.result = r;
-    saveSession({ path: state.path, answers: state.answers, result: r, theme: state.todayTheme });
-    renderResult(r);
-  } catch(e) {
-    clearInterval(msgInterval);
-    const fallback = buildFallbackResult();
-    state.result = fallback;
-    saveSession({ path: state.path, answers: state.answers, result: fallback, theme: state.todayTheme });
-    renderResult(fallback);
-  }
+  const r = computeResult();
+  state.result = r;
+  saveSession({ path: state.path, answers: state.answers, result: r, theme: state.todayTheme, total: state.total });
+  renderResult(r);
 }
 
-function buildFallbackResult() {
-  const aCount = state.answers.filter(x => x === 'a').length;
-  const pool = aCount >= 4 ? [
-    { type: "the quiet one with the loudest inner world", desc: "You move carefully and deliberately through life. People read you as calm, sometimes distant — but inside there's a constant hum of thoughts, feelings and observations they'd never guess. You feel everything deeply, just privately.", insight: "The things you keep to yourself are usually your most interesting ones.", action: "Tell one person something you've been thinking about but haven't said yet.", energy_a: "still and inward", energy_b: "open and expressive", energy_pct: 22, keywords: ["reflective", "private", "perceptive"] }
-  ] : aCount <= 1 ? [
-    { type: "the one who moves first and thinks later", desc: "You're wired for action, for connection, for now. You'd rather make the wrong move than no move at all — and more often than not, the move turns out to be exactly right. People are drawn to your energy.", insight: "The version of you that overthinks has never once improved on the version that just went for it.", action: "Do one thing today without planning it first. Any thing.", energy_a: "measured and careful", energy_b: "bold and immediate", energy_pct: 80, keywords: ["spontaneous", "direct", "energetic"] }
-  ] : [
-    { type: "the person who holds two things at once", desc: "You contain contradictions and you've made peace with that. Sometimes you need people, sometimes you need silence. Sometimes you want to leap, sometimes you want to wait. Both things are true and both are valid.", insight: "You don't need to pick a lane. The people who get you understand you've got several.", action: "Do whatever feels right in this exact moment without justifying it.", energy_a: "grounded and still", energy_b: "open and moving", energy_pct: 50, keywords: ["balanced", "adaptable", "layered"] }
-  ];
-  return pool[0];
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// RENDER RESULT
-// ─────────────────────────────────────────────────────────────────────────────
 function renderResult(r) {
   const today = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric' });
   const typeHTML = formatType(r.type);
@@ -539,7 +979,6 @@ function renderResult(r) {
 
   document.getElementById('themePill').innerHTML = `<span>${state.todayTheme.display}</span>`;
   document.getElementById('progRow').style.display = 'none';
-
   document.getElementById('main').innerHTML = `
     <div class="result-wrap">
       <div class="result-hero">
@@ -547,9 +986,7 @@ function renderResult(r) {
         <div class="rh-type">${typeHTML}</div>
         <div class="rh-desc">${r.desc}</div>
       </div>
-
       <div class="kw-row">${kw}</div>
-
       <div class="r2grid">
         <div class="r-tile">
           <div class="r-tile-label">Your energy today</div>
@@ -563,22 +1000,22 @@ function renderResult(r) {
           </div>
         </div>
       </div>
-
       <div class="mirror-card">
-        <div class="mirror-label">Today's mirror</div>
+        <div class="mirror-label">something that might sting a little</div>
         <div class="mirror-text">"${r.insight}"</div>
       </div>
-
+      <div class="tension-card">
+        <div class="tension-label">the thing you're sitting with</div>
+        <div class="tension-text">${r.tension}</div>
+      </div>
       <div class="action-card">
-        <div class="action-label">One thing to do today</div>
+        <div class="action-label">one thing for today</div>
         <div class="action-text">${r.action}</div>
       </div>
-
       <div class="path-recap">
         <div class="path-label">Your choices today</div>
         ${pathHTML}
       </div>
-
       <div class="btns">
         <button class="btn prime" onclick="shareResult()">Share my result</button>
         <button class="btn" onclick="retake()">Retake</button>
@@ -599,48 +1036,46 @@ function formatType(t) {
 }
 
 function shareResult() {
-  const r     = state.result;
+  const r = state.result;
   const today = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric' });
-  const type  = r.type.replace(/<[^>]*>/g,'');
-  const path  = state.answers.map(a=>a.toUpperCase()).join('');
-  const text  = `My identity on ${today}\n\n"${type}"\n\n"${r.insight}"\n\nToday's action: ${r.action}\n\nMy path: ${path}\n\nGet yours → [yoursite.com]`;
+  const path = state.answers.map(a=>a.toUpperCase()).join('');
+  const text = `My identity on ${today}\n\n"${r.type}"\n\n"${r.insight}"\n\nToday: ${r.action}\n\nPath: ${path}\n\nGet yours → [yoursite.com]`;
   navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard'));
 }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2200);
 }
 
 function retake() {
   state.result = null;
-  state.step   = 0;
+  state.step = 0;
   state.answers = [];
+
+  // reset traits
+  TRAITS.forEach(t => state.traits[t] = 0);
+
   startQuiz();
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// INTRO + INIT
-// ─────────────────────────────────────────────────────────────────────────────
 function showIntro() {
   const theme = getTodayTheme();
   document.getElementById('themePill').innerHTML = `<span>${theme.display}</span>`;
   document.getElementById('main').innerHTML = `
     <div class="intro-card">
       <div class="intro-title">Who are you today?</div>
-      <div class="intro-desc">5 questions. Each one shaped by your last answer. At the end, your personality for today — written specifically for you.</div>
+      <div class="intro-desc">5 questions. Each one shaped by your last answer. At the end — your personality for today. No fluff. No generic labels.</div>
       <button class="intro-btn" onclick="startQuiz()">Start today's quiz</button>
     </div>`;
 }
 
 function restoreSession(s) {
-  state.todayTheme = s.theme;
-  state.path       = s.path;
-  state.answers    = s.answers;
-  state.result     = s.result;
-  state.step       = s.answers.length;
+  state.todayTheme = s.theme; state.path = s.path || [];
+  state.answers = s.answers || []; state.result = s.result;
+  state.step = state.answers.length;
+  state.total = s.total || Math.min(5, Object.keys(BANK).length);
   document.getElementById('themePill').innerHTML = `<span>${s.theme.display}</span>`;
   if (s.result) renderResult(s.result);
   else { renderProgress(); renderQuestion(); }
@@ -648,7 +1083,6 @@ function restoreSession(s) {
 
 function init() {
   document.getElementById('hdrDate').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
-  renderStreak();
   const saved = loadSession();
   if (saved && saved.theme) restoreSession(saved);
   else showIntro();
